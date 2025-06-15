@@ -5,12 +5,12 @@ from fastapi.responses import HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-import database
 import models
-from routers import alimentos, categorias, auth, blog
+from database import engine
+from routers import blog, auth, users
 
 # Crear todas las tablas definidas en models.py
-models.Base.metadata.create_all(bind=database.engine)
+models.Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="NutriInfo API")
 
@@ -28,9 +28,8 @@ app.add_middleware(
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Incluir los enrutadores
-app.include_router(alimentos.router)
-app.include_router(categorias.router)
 app.include_router(auth.router)
+app.include_router(users.router)
 app.include_router(blog.router)
 
 # Dependencia para obtener la sesión de la base de datos

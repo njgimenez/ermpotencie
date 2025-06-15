@@ -1,10 +1,9 @@
-from sqlalchemy import Column, Integer, String, Float, ForeignKey, Table, DateTime
+from sqlalchemy import Column, Integer, String, Float, ForeignKey, Table, DateTime, Boolean, Enum
 from sqlalchemy.orm import relationship
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.sql import func
 import datetime
-import database
-
-Base = declarative_base()
+from database import Base
+import enum
 
 class Alimento(Base):
     __tablename__ = "alimentos"
@@ -35,13 +34,22 @@ class Categoria(Base):
     
     alimentos = relationship("Alimento", back_populates="categoria")
 
+class UserRole(str, enum.Enum):
+    ADMIN = "admin"
+    PACIENTE = "paciente"
+    STAFF = "staff"
+
 class User(Base):
     __tablename__ = "users"
+
     id = Column(Integer, primary_key=True, index=True)
-    username = Column(String, unique=True, index=True)
-    hashed_password = Column(String)
-    email = Column(String, unique=True, index=True, nullable=True)
-    full_name = Column(String, nullable=True)
+    username = Column(String, unique=True, index=True, nullable=False)
+    password = Column(String, nullable=False)
+    role = Column(Enum(UserRole), nullable=False)
+    is_first_login = Column(Boolean, default=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+    expires_at = Column(DateTime(timezone=True))
+    is_active = Column(Boolean, default=True)
 
 class BlogPost(Base):
     __tablename__ = "blog_posts"
@@ -49,7 +57,7 @@ class BlogPost(Base):
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, index=True)
     content = Column(String)
-    author_id = Column(Integer, ForeignKey("users.id")) # Suponiendo que hay un modelo de usuario
+    author_id = Column(Integer, ForeignKey("users.id"))
     published_at = Column(DateTime, default=datetime.datetime.now)
     last_updated_at = Column(DateTime, default=datetime.datetime.now, onupdate=datetime.datetime.now)
 

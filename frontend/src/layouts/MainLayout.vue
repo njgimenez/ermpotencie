@@ -1,33 +1,56 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '../stores/auth'
+import { useUserStore } from '../stores/userStore'
+import { storeToRefs } from 'pinia'
+import ChangePassword from '../components/ChangePassword.vue'
 
 const router = useRouter()
-const authStore = useAuthStore()
-const isAuthenticated = ref(false)
+const userStore = useUserStore()
+
+const { isAuthenticated, currentUser } = storeToRefs(userStore)
+const showChangePassword = ref(false)
+
+console.log('MainLayout setup: isAuthenticated =', isAuthenticated.value, 'currentUser =', currentUser.value, 'showChangePassword (setup)=', showChangePassword.value) // LOG 1 - Modificado
+
+onMounted(() => {
+  console.log('MainLayout mounted: isAuthenticated =', isAuthenticated.value, 'currentUser =', currentUser.value, 'showChangePassword (mounted)=', showChangePassword.value) // LOG 2 - Modificado
+  if (currentUser.value && currentUser.value.is_first_login) {
+    showChangePassword.value = true
+    console.log('MainLayout mounted: currentUser.is_first_login es TRUE, showChangePassword ahora es', showChangePassword.value) // LOG 3 - Nuevo
+  }
+})
+
+watch(currentUser, (newValue) => {
+  console.log('MainLayout watch currentUser changed to', newValue, 'showChangePassword (watch inicio)=', showChangePassword.value) // LOG 4 - Modificado
+  if (newValue && newValue.is_first_login && !showChangePassword.value) {
+    showChangePassword.value = true
+    console.log('MainLayout: Abriendo modal de cambio de contraseña por primer login. showChangePassword ahora es', showChangePassword.value) // LOG 5 - Modificado
+  }
+})
+
+watch(showChangePassword, (newValue) => {
+  console.log('MainLayout watch showChangePassword changed to', newValue) // LOG 6 - Nuevo
+})
 
 const navigation = ref([
-  { name: 'Inicio', href: '/home' },
+  { name: 'Inicio', href: '/' },
   { name: 'Guía de Alimentos', href: '/vademecum' },
   { name: 'Blog', href: '/blog' }
 ])
 
-onMounted(() => {
-  isAuthenticated.value = authStore.isAuthenticated
-})
-
-watch(() => authStore.isAuthenticated, (newValue) => {
-  isAuthenticated.value = newValue
-})
-
 const logout = async () => {
   try {
-    await authStore.logout()
+    await userStore.logout()
     router.push('/login')
   } catch (error) {
     console.error('Error al cerrar sesión:', error)
   }
+}
+
+const handlePasswordChangeSuccess = () => {
+  console.log('MainLayout: Manejador de éxito de cambio de contraseña llamado.')
+  showChangePassword.value = false;
 }
 </script>
 
@@ -55,6 +78,18 @@ const logout = async () => {
               >
                 {{ item.name }}
               </router-link>
+              <router-link
+                v-if="currentUser && currentUser.role === 'admin'"
+                to="/users"
+                :class="[
+                  $route.path === '/users'
+                    ? 'border-[#B38B4B] text-[#9E693E]'
+                    : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700',
+                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium'
+                ]"
+              >
+                Usuarios
+              </router-link>
             </div>
             <router-link 
               v-if="isAuthenticated"
@@ -76,9 +111,17 @@ const logout = async () => {
     </nav>
 
     <!-- Contenido principal -->
-    <main class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <main v-if="!showChangePassword" class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
       <router-view></router-view>
     </main>
+
+    <!-- Modal de Cambio de Contraseña -->
+    <ChangePassword
+      :show="showChangePassword"
+      :is-first-login="currentUser?.is_first_login || false"
+      @close="showChangePassword = false"
+      @success="handlePasswordChangeSuccess"
+    />
   </div>
 </template>
 
