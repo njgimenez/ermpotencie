@@ -1,0 +1,71 @@
+import os
+import uuid
+from fastapi import FastAPI, HTTPException, UploadFile, File
+from fastapi.responses import HTMLResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+
+import database
+import models
+from routers import alimentos, categorias, auth, blog
+
+# Crear todas las tablas definidas en models.py
+models.Base.metadata.create_all(bind=database.engine)
+
+app = FastAPI(title="NutriInfo API")
+
+# Configuración de CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],  # Permite el origen de tu frontend Vue.js
+    allow_credentials=True,
+    allow_methods=["*"],  # Permite todos los métodos (GET, POST, PUT, DELETE, etc.)
+    allow_headers=["*"],  # Permite todos los encabezados
+)
+
+# Montar el directorio de archivos estáticos
+# Asegúrate de que esta ruta sea correcta y accesible
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+# Incluir los enrutadores
+app.include_router(alimentos.router)
+app.include_router(categorias.router)
+app.include_router(auth.router)
+app.include_router(blog.router)
+
+# Dependencia para obtener la sesión de la base de datos
+def get_db():
+    db = database.SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+@app.get("/", response_class=HTMLResponse)
+async def read_root():
+    return "<h1>Bienvenido al backend de Avoo!</h1>"
+
+@app.post("/upload-image/")
+async def upload_image(file: UploadFile = File(...)):
+    # Define el directorio donde se guardarán las imágenes
+    upload_dir = "static/images/uploads"
+    os.makedirs(upload_dir, exist_ok=True)
+
+    # Genera un nombre de archivo único
+    file_extension = os.path.splitext(file.filename)[1]
+    unique_filename = f"{uuid.uuid4()}{file_extension}"
+    file_path = os.path.join(upload_dir, unique_filename)
+
+    # Guarda el archivo en el servidor
+    try:
+        with open(file_path, "wb") as buffer:
+            content = await file.read()
+            buffer.write(content)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Could not upload file: {e}")
+
+    # Construye la URL pública de la imagen
+    # Asegúrate de que esta URL sea accesible desde el frontend
+    image_url = f"http://localhost:8001/static/images/uploads/{unique_filename}"
+    
+    return {"url": image_url} 

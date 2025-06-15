@@ -1,0 +1,128 @@
+{
+    "categorias": [
+        {
+            "nombre": "Lácteos",
+            "id": 1
+        },
+        {
+            "nombre": "Carnes",
+            "id": 2
+        },
+        {
+            "nombre": "Frutas",
+            "id": 3
+        },
+        {
+            "nombre": "Verduras",
+            "id": 4
+        },
+        {
+            "nombre": "Cereales",
+            "id": 5
+        },
+        {
+            "nombre": "Bebidas",
+            "id": 6
+        }
+    ],
+    "alimentos": [
+        {
+            "nombre": "Leche Deslactosada",
+            "marca": "Santa Clara",
+            "porcion": "100 ml",
+            "calorias": 50.0,
+            "proteinas": 3.3,
+            "carbohidratos": 4.8,
+            "grasas": 1.5,
+            "fibra": 0.0,
+            "imagen": "/static/images/cropped_image_1.png",
+            "categoria_id": 1,
+            "id": 1,
+            "categoria_nombre": "Lácteos"
+        },
+        {
+            "nombre": "Leche Deslactosada Light",
+            "marca": "Santa Clara",
+            "porcion": "100 ml",
+            "calorias": 36.0,
+            "proteinas": 3.4,
+            "carbohidratos": 4.9,
+            "grasas": 0.1,
+            "fibra": 0.0,
+            "imagen": "/static/images/cropped_image_2.png",
+            "categoria_id": 1,
+            "id": 2,
+            "categoria_nombre": "Lácteos"
+        },
+        {
+            "nombre": "Leche con Proteína sabor Vainilla",
+            "marca": "LALA",
+            "porcion": "100 ml",
+            "calorias": 71.0,
+            "proteinas": 15.0,
+            "carbohidratos": 5.0,
+            "grasas": 1.0,
+            "fibra": 0.0,
+            "imagen": "/static/images/cropped_image_3.png",
+            "categoria_id": 1,
+            "id": 3,
+            "categoria_nombre": "Lácteos"
+        },
+        {
+            "nombre": "Leche Entera Orgánica",
+            "marca": "LALA",
+            "porcion": "100 ml",
+            "calorias": 58.0,
+            "proteinas": 3.2,
+            "carbohidratos": 4.7,
+            "grasas": 3.0,
+            "fibra": 0.0,
+            "imagen": "/static/images/cropped_image_4.png",
+            "categoria_id": 1,
+            "id": 4,
+            "categoria_nombre": "Lácteos"
+        },
+        {
+            "nombre": "Leche Semidescremada",
+            "marca": "LALA",
+            "porcion": "100 ml",
+            "calorias": 46.0,
+            "proteinas": 3.3,
+            "carbohidratos": 4.8,
+            "grasas": 1.5,
+            "fibra": 0.0,
+            "imagen": "/static/images/cropped_image_5.png",
+            "categoria_id": 1,
+            "id": 5,
+            "categoria_nombre": "Lácteos"
+        },
+        {
+            "nombre": "Leche Fresca Deslactosada",
+            "marca": "LALA",
+            "porcion": "100 ml",
+            "calorias": 42.0,
+            "proteinas": 3.2,
+            "carbohidratos": 4.8,
+            "grasas": 1.2,
+            "fibra": 0.0,
+            "imagen": "/static/images/cropped_image_6.png",
+            "categoria_id": 1,
+            "id": 6,
+            "categoria_nombre": "Lácteos"
+        },
+        {
+            "nombre": "Crema de Avellana y Cacao",
+            "marca": "La Purita",
+            "porcion": "170 g",
+            "calorias": 0.0,
+            "proteinas": 0.0,
+            "carbohidratos": 0.0,
+            "grasas": 0.0,
+            "fibra": 0.0,
+            "imagen": "http://localhost:8001/static/images/uploads/3bdca644-054c-4572-8f9d-4dc0f70cf2ff.png",
+            "categoria_id": 1,
+            "id": 7,
+            "categoria_nombre": "Lácteos"
+        }
+    ]
+}
