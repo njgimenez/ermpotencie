@@ -1,6 +1,6 @@
 # Proyecto Avena
 
-"Avena" es una plataforma integral de nutrición y bienestar diseñada para ayudar a los usuarios a mejorar su salud. La aplicación consta de un frontend desarrollado con Vue.js y un backend construido con FastAPI, utilizando una base de datos SQLite para la gestión de alimentos y categorías.
+"Avena" es una plataforma integral de nutrición y bienestar diseñada para ayudar a los usuarios a mejorar su salud. La aplicación consta de un frontend desarrollado con Vue.js y un backend construido con FastAPI, utilizando una base de datos PostgreSQL para la gestión de alimentos y categorías.
 
 ## Características Principales
 
@@ -17,39 +17,8 @@
 ### Backend (FastAPI)
 *   **API RESTful**: Proporciona endpoints para interactuar con la base de datos de alimentos y categorías.
 *   **Gestión de Alimentos y Categorías**: Permite la creación, lectura, actualización y eliminación de registros de alimentos y sus categorías asociadas.
-*   **Base de Datos SQLite**: Utiliza SQLite para almacenar los datos, lo que facilita la configuración y el desarrollo local.
+*   **Base de Datos PostgreSQL**: Utiliza PostgreSQL como sistema de gestión de base de datos relacional, proporcionando robustez y escalabilidad.
 *   **Persistencia de Datos**: Incluye scripts para exportar e importar datos, asegurando que la información no se pierda al reiniciar la base de datos de desarrollo.
-
-## Estructura del Proyecto
-
-```
-.
-├── backend/                  # Lógica de servidor con FastAPI y base de datos
-│   ├── main.py               # Punto de entrada de la API
-│   ├── models.py             # Modelos de base de datos (SQLAlchemy)
-│   ├── schemas.py            # Esquemas de datos (Pydantic)
-│   ├── routers/              # Endpoints de la API
-│   │   ├── alimentos.py
-│   │   └── categorias.py
-│   ├── init_db.py            # Script para inicializar la base de datos
-│   ├── export_data.py        # Script para exportar datos
-│   └── import_data.py        # Script para importar datos
-├── frontend/                 # Aplicación cliente con Vue.js
-│   ├── public/               # Archivos estáticos (imágenes, etc.)
-│   ├── src/                  # Código fuente de Vue.js
-│   │   ├── assets/           # Estilos CSS
-│   │   ├── components/       # Componentes reutilizables
-│   │   ├── layouts/          # Componentes de diseño (e.g., MainLayout.vue)
-│   │   ├── stores/           # Almacén de estado (Pinia)
-│   │   ├── router/           # Configuración de rutas (Vue Router)
-│   │   ├── views/            # Vistas de la aplicación (e.g., Login.vue, Home.vue)
-│   │   └── App.vue           # Componente principal de la aplicación
-│   ├── package.json          # Dependencias y scripts de frontend
-│   ├── postcss.config.js
-│   └── tailwind.config.js
-├── venv/                     # Entorno virtual de Python
-└── README.md                 # Este archivo
-```
 
 ## Configuración y Ejecución Local
 
@@ -64,7 +33,7 @@ cd avena
 
 ### 2. Configuración del Backend
 
-Asegúrate de tener Python 3.9+ instalado.
+Asegúrate de tener Python 3.9+ instalado y PostgreSQL configurado en tu sistema.
 
 ```bash
 # Crea y activa un entorno virtual
@@ -74,7 +43,12 @@ source venv/bin/activate  # En Windows: venv\Scripts\activate
 # Instala las dependencias del backend
 pip install -r backend/requirements.txt
 
-# Inicializa la base de datos y carga datos de ejemplo (esto borrará datos existentes)
+# Configura la base de datos PostgreSQL
+# Asegúrate de tener PostgreSQL instalado y en ejecución
+# Crea una base de datos llamada 'avena'
+createdb avena
+
+# Inicializa la base de datos y carga datos de ejemplo
 python backend/init_db.py
 ```
 
@@ -119,4 +93,4 @@ El frontend estará disponible en `http://localhost:5173` (o el puerto que te in
 
 ¡Ahora puedes acceder a la aplicación en tu navegador!
 
---- 
+---
