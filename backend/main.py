@@ -7,10 +7,14 @@ from fastapi.staticfiles import StaticFiles
 
 import models
 from database import engine
-from routers import blog, auth, users
+from routers import blog, auth, users, alimentos, categorias
+from import_data import import_data # Importar la función de importación
 
 # Crear todas las tablas definidas en models.py
 models.Base.metadata.create_all(bind=engine)
+
+# Importar datos de respaldo al iniciar la aplicación
+import_data()
 
 app = FastAPI(title="NutriInfo API")
 
@@ -31,6 +35,8 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(blog.router)
+app.include_router(alimentos.router)
+app.include_router(categorias.router)
 
 # Dependencia para obtener la sesión de la base de datos
 def get_db():

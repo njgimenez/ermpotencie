@@ -9,6 +9,8 @@ export default {
       colors: {
         primary: '#9E693E',
         secondary: '#B38B4B',
+        'coral-button': '#FF6B6B',
+        'logo-border': 'rgb(225, 197, 174)',
       },
     },
   },
@@ -26,5 +28,10 @@ export default {
     'hover:text-[#1a5f7a]',
     'hover:text-[#2c88b0]',
     'hover:text-[#f8b400]',
+    'bg-coral-button',
+    'hover:bg-coral-button',
+    'focus:ring-coral-button',
+    'focus:border-coral-button',
+    'border-logo-border',
   ]
 } 

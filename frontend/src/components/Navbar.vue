@@ -19,6 +19,7 @@
           <router-link to="/home" class="nav-link">Home</router-link>
           <router-link to="/vademecum" class="nav-link">Guía de Alimentos</router-link>
           <router-link to="/carga-productos" class="nav-link">Cargar Productos</router-link>
+          <router-link to="/users" class="nav-link">Usuarios</router-link>
           <button @click="handleLogout" class="btn-secondary">Cerrar Sesión</button>
         </div>
 

@@ -1,6 +1,8 @@
 from sqlalchemy.orm import sessionmaker
-from models import Base, Categoria, Alimento
-from database import engine
+from models import Base, Categoria, Alimento, User
+from database import engine, SessionLocal
+from auth import get_password_hash
+from datetime import datetime, timedelta
 
 # Eliminar tablas existentes (¡solo para desarrollo!)
 Base.metadata.drop_all(bind=engine)
@@ -98,24 +100,44 @@ alimentos = [
     }
 ]
 
-try:
-    # Insertar categorías
-    for categoria_data in categorias:
-        categoria = Categoria(**categoria_data)
-        db.add(categoria)
-    db.commit()
+def init_db():
+    try:
+        # Insertar categorías
+        for categoria_data in categorias:
+            categoria = Categoria(**categoria_data)
+            db.add(categoria)
+        db.commit()
 
-    # Insertar alimentos
-    for alimento_data in alimentos:
-        alimento = Alimento(**alimento_data)
-        db.add(alimento)
-    db.commit()
+        # Insertar alimentos
+        for alimento_data in alimentos:
+            alimento = Alimento(**alimento_data)
+            db.add(alimento)
+        db.commit()
 
-    print("Base de datos inicializada con éxito!")
+        # Verificar si ya existe un usuario administrador
+        admin = db.query(User).filter(User.username == "admin").first()
+        if not admin:
+            # Crear usuario administrador
+            admin = User(
+                username="admin",
+                password=get_password_hash("admin123"),  # Contraseña inicial
+                role="admin",  # Usamos el string directamente ya que es un Enum
+                is_first_login=True,
+                created_at=datetime.utcnow(),
+                expires_at=datetime.utcnow() + timedelta(days=365),  # 1 año
+                is_active=True
+            )
+            db.add(admin)
+            db.commit()
+            print("Usuario administrador creado exitosamente")
+        else:
+            print("El usuario administrador ya existe")
+            
+    except Exception as e:
+        print(f"Error al inicializar la base de datos: {e}")
+        db.rollback()
+    finally:
+        db.close()
 
-except Exception as e:
-    print(f"Error al inicializar la base de datos: {e}")
-    db.rollback()
-
-finally:
-    db.close() 
+if __name__ == "__main__":
+    init_db() 

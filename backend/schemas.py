@@ -1,6 +1,7 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, List
 from datetime import datetime
+from models import UserRole
 
 # Esquemas para Alimentos
 class AlimentoBase(BaseModel):
@@ -41,17 +42,40 @@ class Categoria(CategoriaBase):
 # Esquemas para Usuarios
 class UserBase(BaseModel):
     username: str
-    email: Optional[str] = None
-    full_name: Optional[str] = None
+    role: UserRole
 
 class UserCreate(UserBase):
     password: str
 
-class User(UserBase):
+class UserUpdate(BaseModel):
+    username: Optional[str] = None
+    role: Optional[UserRole] = None
+    is_active: Optional[bool] = None
+    expires_at: Optional[datetime] = None
+
+class UserInDB(UserBase):
     id: int
+    is_first_login: bool
+    created_at: datetime
+    expires_at: Optional[datetime]
+    is_active: bool
 
     class Config:
-        from_attributes = True # Cambiado de orm_mode
+        from_attributes = True
+
+class User(UserInDB):
+    pass
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    username: Optional[str] = None
+
+class PasswordChange(BaseModel):
+    current_password: Optional[str] = None
+    new_password: str
 
 # Esquemas para Blog Posts
 class BlogPostBase(BaseModel):
