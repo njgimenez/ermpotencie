@@ -58,7 +58,7 @@ const handlePasswordChangeSuccess = () => {
   <div class="min-h-screen bg-gray-100">
     <!-- Barra de navegación -->
     <nav class="bg-white shadow-md">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-full px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
           <div class="flex-shrink-0 flex items-center">
             <img class="h-8 w-auto" src="/images/logo.png" alt="Avena Logo" />
@@ -111,7 +111,7 @@ const handlePasswordChangeSuccess = () => {
     </nav>
 
     <!-- Contenido principal -->
-    <main v-if="!showChangePassword" class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+    <main v-if="!showChangePassword" class="w-full py-6 sm:px-6 lg:px-8">
       <router-view></router-view>
     </main>
 
@@ -122,6 +122,20 @@ const handlePasswordChangeSuccess = () => {
       @close="showChangePassword = false"
       @success="handlePasswordChangeSuccess"
     />
+
+    <!-- Footer -->
+    <footer class="bg-footer-dark border-t border-gray-700 py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-gray-300 text-sm">
+          &copy; {{ new Date().getFullYear() }} Avena. Todos los derechos reservados.
+        </p>
+        <div class="mt-2 text-sm text-gray-400">
+          <a href="#" class="text-gray-200 hover:text-white px-2">Política de Privacidad</a>
+          <span class="text-gray-500">|</span>
+          <a href="#" class="text-gray-200 hover:text-white px-2">Términos de Servicio</a>
+        </div>
+      </div>
+    </footer>
   </div>
 </template>
 

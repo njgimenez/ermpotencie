@@ -11,6 +11,7 @@ export default {
         secondary: '#B38B4B',
         'coral-button': '#FF6B6B',
         'logo-border': 'rgb(225, 197, 174)',
+        'footer-dark': 'rgb(62, 45, 32)',
       },
     },
   },
@@ -33,5 +34,6 @@ export default {
     'focus:ring-coral-button',
     'focus:border-coral-button',
     'border-logo-border',
+    'bg-footer-dark',
   ]
 } 
