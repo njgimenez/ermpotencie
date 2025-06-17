@@ -4,7 +4,7 @@
     <div class="relative h-[600px] bg-cover bg-center overflow-hidden" style="background-image: url('/images/bgtest.png');">
       <!-- White content area with diagonal cut -->
       <div class="absolute inset-y-0 left-0 w-full lg:w-8/12 bg-white flex items-center"
-           style="clip-path: polygon(0 0, 100% 0, 55% 100%, 0% 100%);">
+           style="clip-path: polygon(0 0, 100% 0, 75% 100%, 0% 100%);">
         <div class="max-w-2xl mx-auto py-12 px-4 sm:px-6 md:px-8 lg:py-16 lg:px-10 xl:py-20 lg:text-left">
           <h1 class="text-4xl tracking-tight font-extrabold text-[#9E693E] sm:text-5xl md:text-6xl">
             <span class="block">Bienvenido a</span>
