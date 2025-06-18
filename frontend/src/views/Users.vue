@@ -40,7 +40,7 @@
               </span>
             </td>
             <td class="px-6 py-4 whitespace-nowrap">
-              {{ new Date(user.expires_at).toLocaleDateString() }}
+              {{ user.expires_at ? new Date(user.expires_at).toLocaleDateString() : 'Sin fecha' }}
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
               <button
@@ -160,18 +160,36 @@
 import { ref, onMounted } from 'vue'
 import { useUserStore } from '../stores/userStore'
 
+interface User {
+  id: number
+  username: string
+  role: string
+  is_first_login: boolean
+  created_at: string
+  expires_at: string | null
+  is_active: boolean
+}
+
+interface UserForm {
+  username: string
+  password: string
+  role: string
+  expires_at: string
+  is_active: boolean
+}
+
+const users = ref<User[]>([])
 const userStore = useUserStore()
-const users = ref([])
 const showCreateModal = ref(false)
 const showEditModal = ref(false)
-const userForm = ref({
+const userForm = ref<UserForm>({
   username: '',
   password: '',
   role: 'paciente',
   expires_at: '',
   is_active: true
 })
-const editingUserId = ref(null)
+const editingUserId = ref<number | null>(null)
 
 onMounted(async () => {
   await loadUsers()
@@ -186,13 +204,13 @@ async function loadUsers() {
   }
 }
 
-function editUser(user) {
+function editUser(user: User) {
   editingUserId.value = user.id
   userForm.value = {
     username: user.username,
     password: '',
     role: user.role,
-    expires_at: new Date(user.expires_at).toISOString().split('T')[0],
+    expires_at: user.expires_at ? new Date(user.expires_at).toISOString().split('T')[0] : '',
     is_active: user.is_active
   }
   showEditModal.value = true
@@ -210,11 +228,10 @@ async function createUser() {
 
 async function updateUser() {
   try {
-    const updateData = { ...userForm.value };
-    delete updateData.password; 
-    await userStore.updateUser(editingUserId.value as number, updateData)
-    closeModal()
+    const { password, ...updateData } = userForm.value
+    await userStore.updateUser(editingUserId.value!, updateData)
     await loadUsers()
+    closeModal()
   } catch (error) {
     console.error('Error al actualizar usuario:', error)
   }

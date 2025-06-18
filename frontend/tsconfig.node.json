@@ -11,7 +11,9 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
-    "noEmit": true,
+
+ /* Project references */
+    "composite": true,
 
     /* Linting */
     "strict": true,

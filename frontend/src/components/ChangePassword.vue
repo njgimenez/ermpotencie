@@ -67,12 +67,12 @@
 import { ref } from 'vue'
 import { useUserStore } from '../stores/userStore'
 
-const props = defineProps({
-  show: Boolean,
-  isFirstLogin: Boolean
-})
+defineProps<{
+  show: boolean
+  isFirstLogin: boolean
+}>()
 
-const emit = defineEmits(['close', 'success'])
+const emit = defineEmits(['close', 'password-changed'])
 
 const userStore = useUserStore()
 const form = ref({
@@ -89,7 +89,7 @@ async function handleSubmit() {
 
   try {
     await userStore.changePassword(form.value)
-    emit('success')
+    emit('password-changed')
     emit('close')
   } catch (error) {
     console.error('Error al cambiar contraseña:', error)

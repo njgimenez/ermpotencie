@@ -92,7 +92,7 @@ const searchQuery = ref('')
 
 const fetchCategorias = async () => {
   try {
-    const response = await axios.get('http://localhost:8000/categorias/')
+    const response = await axios.get('http://localhost:8001/categorias/')
     categorias.value = response.data
   } catch (error) {
     console.error('Error al cargar categorías:', error)
@@ -101,7 +101,7 @@ const fetchCategorias = async () => {
 
 const fetchAlimentos = async () => {
   try {
-    const response = await axios.get('http://localhost:8000/alimentos/')
+    const response = await axios.get('http://localhost:8001/alimentos/')
     alimentos.value = response.data
   } catch (error) {
     console.error('Error al cargar alimentos:', error)
@@ -111,7 +111,7 @@ const fetchAlimentos = async () => {
 const selectCategoria = async (categoria: Categoria) => {
   selectedCategoria.value = categoria
   try {
-    const response = await axios.get(`http://localhost:8000/alimentos/categoria/${categoria.id}`)
+    const response = await axios.get(`http://localhost:8001/alimentos/categoria/${categoria.id}`)
     alimentos.value = response.data
   } catch (error) {
     console.error('Error al cargar alimentos por categoría:', error)
@@ -125,7 +125,7 @@ const searchAlimentos = async () => {
   }
   
   try {
-    const response = await axios.get(`http://localhost:8000/alimentos/`)
+    const response = await axios.get(`http://localhost:8001/alimentos/`)
     alimentos.value = response.data.filter((alimento: Alimento) =>
       alimento.nombre.toLowerCase().includes(searchQuery.value.toLowerCase())
     )
