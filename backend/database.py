@@ -5,6 +5,8 @@ from sqlalchemy.orm import sessionmaker
 
 SQLALCHEMY_DATABASE_URL = "postgresql://ngimenez78:StandfordA4@localhost:5433/nutrinfo"
 
+#SQLALCHEMY_DATABASE_URL ="postgresql://postgres:hXf9eUcE0EQT9eK8@db.twrrzdqctkxiwbwrlque.supabase.co:5432/postgres"
+
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
