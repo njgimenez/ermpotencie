@@ -28,4 +28,13 @@ def create_categoria(categoria: schemas.CategoriaCreate, db: Session = Depends(g
     db.add(db_categoria)
     db.commit()
     db.refresh(db_categoria)
-    return db_categoria 
+    return db_categoria
+
+@router.delete('/{categoria_id}', status_code=204)
+def delete_categoria(categoria_id: int, db: Session = Depends(get_db)):
+    categoria = db.query(models.Categoria).filter(models.Categoria.id == categoria_id).first()
+    if not categoria:
+        raise HTTPException(status_code=404, detail='Categoría no encontrada')
+    db.delete(categoria)
+    db.commit()
+    return None 

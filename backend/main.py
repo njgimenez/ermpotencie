@@ -7,8 +7,9 @@ from fastapi.staticfiles import StaticFiles
 
 import models
 from database import engine
-from routers import blog, auth, users, alimentos, categorias
+from routers import blog, auth, users, alimentos, categorias, tags, blog_categories
 from import_data import import_data # Importar la función de importación
+from config import ALLOWED_ORIGINS, DEBUG
 
 # Crear todas las tablas definidas en models.py
 models.Base.metadata.create_all(bind=engine)
@@ -16,12 +17,12 @@ models.Base.metadata.create_all(bind=engine)
 # Importar datos de respaldo al iniciar la aplicación
 import_data()
 
-app = FastAPI(title="NutriInfo API")
+app = FastAPI(title="NutriInfo API", debug=DEBUG)
 
 # Configuración de CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],  # Permite el origen de tu frontend Vue.js
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],  # Permite todos los métodos (GET, POST, PUT, DELETE, etc.)
     allow_headers=["*"],  # Permite todos los encabezados
@@ -37,6 +38,8 @@ app.include_router(users.router)
 app.include_router(blog.router)
 app.include_router(alimentos.router)
 app.include_router(categorias.router)
+app.include_router(tags.router)
+app.include_router(blog_categories.router)
 
 # Dependencia para obtener la sesión de la base de datos
 def get_db():

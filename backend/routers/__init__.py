@@ -3,4 +3,6 @@ from . import alimentos
 from . import categorias
 from . import auth
 from . import users
-from . import blog 
+from . import blog
+from . import tags
+from . import blog_categories 
