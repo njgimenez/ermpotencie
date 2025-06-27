@@ -93,7 +93,9 @@ const handleLogin = async () => {
     loading.value = true
     error.value = ''
     await userStore.login(username.value, password.value)
-    router.push('/')
+    console.log('Estado de isAuthenticated después del login:', userStore.isAuthenticated);
+    console.log('Redirigiendo a /home después del login exitoso');
+    router.push('/home')
   } catch (err: any) {
     if (err.response && err.response.status === 401) {
       error.value = 'Usuario o contraseña incorrectos.'

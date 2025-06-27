@@ -5,6 +5,8 @@ import router from './router'
 import './assets/main.css'
 // import { useUserStore } from './stores/userStore' // Ya no es necesario aquí
 
+console.log('Main.ts: Objeto router importado:', router);
+
 const app = createApp(App)
 const pinia = createPinia()
 

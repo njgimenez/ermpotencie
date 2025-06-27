@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@types/quill": "^2.0.14",
+    "quill": "^2.0.3"
+  }
+}

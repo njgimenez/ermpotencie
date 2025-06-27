@@ -62,43 +62,84 @@
           </p>
         </div>
 
-        <div class="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-12">
-          <div v-for="article in latestArticles" :key="article.id" class="flex flex-col rounded-lg shadow-lg overflow-hidden">
+        <!-- Estado de carga -->
+        <div v-if="loading" class="mt-10 flex justify-center">
+          <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+        </div>
+
+        <!-- Grid de artículos -->
+        <div v-else-if="latestArticles.length > 0" class="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-x-5 lg:gap-y-12">
+          <div v-for="article in latestArticles" :key="article.id" class="flex flex-col rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
             <div class="flex-shrink-0">
-              <img class="h-48 w-full object-cover" :src="article.image || '/images/default_blog_image.png'" alt="" />
+              <router-link :to="`/blog/${article.id}`">
+                <img 
+                  class="h-48 w-full object-cover" 
+                  :src="article.image_url || '/images/default-blog.svg'" 
+                  :alt="article.title"
+                  @error="handleImageError"
+                />
+              </router-link>
             </div>
             <div class="flex-1 bg-white p-6 flex flex-col justify-between">
               <div class="flex-1">
-                <p class="text-sm font-medium text-[#B38B4B]">
-                  <a :href="article.categoryHref" class="hover:underline">
-                    {{ article.category }}
-                  </a>
+                <p v-if="article.blog_category && article.blog_category.nombre" class="text-sm font-medium text-[#B38B4B]">
+                  <router-link :to="`/blog?category=${article.blog_category.nombre}`" class="hover:underline">
+                    {{ article.blog_category.nombre }}
+                  </router-link>
                 </p>
-                <a :href="article.href" class="block mt-2">
-                  <p class="text-xl font-semibold text-gray-900">
+                <router-link :to="`/blog/${article.id}`" class="block mt-2">
+                  <p class="text-xl font-semibold text-gray-900 line-clamp-2 hover:underline">
                     {{ article.title }}
                   </p>
-                  <p class="mt-3 text-base text-gray-500">
-                    {{ article.description }}
-                  </p>
-                </a>
+                </router-link>
+                <p class="mt-3 text-base text-gray-500 line-clamp-3">
+                  {{ article.excerpt }}
+                </p>
+                <!-- Etiquetas -->
+                <div v-if="article.tags && article.tags.length > 0" class="mt-2 flex flex-wrap gap-1">
+                  <span
+                    v-for="tag in article.tags"
+                    :key="tag.id || tag.nombre"
+                    class="px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded-full"
+                  >
+                    {{ tag.nombre }}
+                  </span>
+                </div>
               </div>
               <div class="mt-6 flex items-center">
                 <div class="ml-3">
                   <p class="text-sm font-medium text-gray-900">
-                    <a :href="article.authorHref" class="hover:underline">
-                      {{ article.author }}
-                    </a>
+                    {{ article.author_name || 'Anónimo' }}
                   </p>
                   <div class="flex space-x-1 text-sm text-gray-500">
-                    <time :datetime="article.datetime">{{ article.date }}</time>
+                    <time :datetime="article.published_at">{{ formatDate(article.published_at) }}</time>
                     <span aria-hidden="true">&middot;</span>
-                    <span>{{ article.readingTime }}</span>
+                    <span>{{ estimatedReadingTime(article.content) }} min</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Mensaje cuando no hay artículos -->
+        <div v-else class="mt-10 text-center">
+          <div class="text-gray-500 text-lg mb-4">
+            No hay artículos disponibles en este momento.
+          </div>
+          <router-link to="/blog" class="text-primary hover:underline">
+            Ver todos los artículos
+          </router-link>
+        </div>
+
+        <!-- Botón para ver más -->
+        <div v-if="latestArticles.length > 0" class="mt-10 text-center">
+          <router-link to="/blog" class="btn-primary inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md">
+            Ver todos los artículos
+            <svg class="ml-2 -mr-1 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+          </router-link>
         </div>
       </div>
     </div>
@@ -106,22 +147,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 
-interface Article {
+interface BlogPost {
   id: number;
   title: string;
-  description: string;
-  category: string;
-  categoryHref: string;
-  href: string;
-  author: string;
-  authorHref: string;
-  date: string;
-  datetime: string;
-  readingTime: string;
-  image: string;
+  excerpt: string;
+  content: string;
+  image_url: string | null;
+  blog_category?: { id: number; nombre: string } | null;
+  tags?: { id?: number; nombre: string }[];
+  category?: string | null;
+  author_name: string | null;
+  published_at: string;
+  status: string;
 }
+
+const loading = ref(false)
+const latestArticles = ref<BlogPost[]>([])
 
 const features = [
   {
@@ -142,48 +185,83 @@ const features = [
   }
 ]
 
-const latestArticles = ref<Article[]>([
-  {
-    id: 1,
-    title: 'Beneficios de una dieta balanceada',
-    description: 'Descubre cómo una alimentación equilibrada puede transformar tu salud y bienestar general. Incluye consejos prácticos para empezar hoy mismo.',
-    category: 'Nutrición',
-    categoryHref: '#',
-    href: '#',
-    author: 'Dr. Juan Pérez',
-    authorHref: '#',
-    date: 'Mar 16, 2024',
-    datetime: '2024-03-16',
-    readingTime: '5 min',
-    image: '/images/bgtest.png',
-  },
-  {
-    id: 2,
-    title: 'Guía completa de proteínas vegetales',
-    description: 'Explora las mejores fuentes de proteínas de origen vegetal y cómo incorporarlas en tu alimentación diaria para una nutrición óptima.',
-    category: 'Alimentos',
-    categoryHref: '#',
-    href: '#',
-    author: 'Lic. Ana Gómez',
-    authorHref: '#',
-    date: 'Mar 10, 2024',
-    datetime: '2024-03-10',
-    readingTime: '7 min',
-    image: '/images/bgtest.png',
-  },
-  {
-    id: 3,
-    title: 'Rutina de ejercicios para principiantes',
-    description: 'Inicia tu camino hacia una vida activa con esta sencilla rutina de ejercicios diseñada para quienes recién comienzan. ¡Empieza hoy!',
-    category: 'Fitness',
-    categoryHref: '#',
-    href: '#',
-    author: 'Coach Laura Rojas',
-    authorHref: '#',
-    date: 'Mar 05, 2024',
-    datetime: '2024-03-05',
-    readingTime: '6 min',
-    image: '/images/bgtest.png',
-  },
-])
-</script> 
+// Cargar las últimas entradas del blog
+const loadLatestArticles = async () => {
+  try {
+    loading.value = true
+    
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/blog/posts?limit=3&published_only=true`, {
+      headers: {
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      }
+    })
+    
+    if (!response.ok) {
+      throw new Error('Error al cargar los artículos')
+    }
+    
+    const data = await response.json()
+    
+    // Manejar la nueva estructura de respuesta del backend
+    if (data.posts) {
+      latestArticles.value = data.posts
+    } else {
+      // Fallback para la estructura anterior
+      latestArticles.value = data
+    }
+    
+  } catch (error: any) {
+    console.error('Error cargando artículos:', error)
+    // En caso de error, usar datos de ejemplo
+    latestArticles.value = []
+  } finally {
+    loading.value = false
+  }
+}
+
+// Formatear fecha
+const formatDate = (dateString: string) => {
+  if (!dateString) return 'Sin fecha'
+  const date = new Date(dateString)
+  return date.toLocaleDateString('es-ES', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric'
+  })
+}
+
+// Calcular tiempo de lectura estimado
+const estimatedReadingTime = (content: string) => {
+  if (!content) return 0
+  const wordsPerMinute = 200
+  const wordCount = content.split(' ').length
+  return Math.ceil(wordCount / wordsPerMinute)
+}
+
+// Manejar errores de imagen
+const handleImageError = (event: Event) => {
+  const target = event.target as HTMLImageElement
+  target.src = '/images/default-blog.svg'
+}
+
+// Cargar datos al montar el componente
+onMounted(() => {
+  loadLatestArticles()
+})
+</script>
+
+<style scoped>
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+</style> 

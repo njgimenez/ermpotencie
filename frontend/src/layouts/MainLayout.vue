@@ -10,15 +10,25 @@ const userStore = useUserStore()
 
 const { isAuthenticated, currentUser } = storeToRefs(userStore)
 const showChangePassword = ref(false)
+const showAdminMenu = ref(false)
 
 console.log('MainLayout setup: isAuthenticated =', isAuthenticated.value, 'currentUser =', currentUser.value, 'showChangePassword (setup)=', showChangePassword.value) // LOG 1 - Modificado
 
 onMounted(() => {
   console.log('MainLayout mounted: isAuthenticated =', isAuthenticated.value, 'currentUser =', currentUser.value, 'showChangePassword (mounted)=', showChangePassword.value) // LOG 2 - Modificado
+  console.log('MainLayout se ha renderizado correctamente') // Mensaje de depuración
   if (currentUser.value && currentUser.value.is_first_login) {
     showChangePassword.value = true
     console.log('MainLayout mounted: currentUser.is_first_login es TRUE, showChangePassword ahora es', showChangePassword.value) // LOG 3 - Nuevo
   }
+  
+  // Cerrar menú admin al hacer clic fuera
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement
+    if (!target.closest('.admin-menu-container')) {
+      showAdminMenu.value = false
+    }
+  })
 })
 
 watch(currentUser, (newValue) => {
@@ -34,10 +44,23 @@ watch(showChangePassword, (newValue) => {
 })
 
 const navigation = ref([
-  { name: 'Inicio', href: '/' },
+  { name: 'Inicio', href: '/home' },
   { name: 'Guía de Alimentos', href: '/vademecum' },
   { name: 'Blog', href: '/blog' }
 ])
+
+const adminMenuItems = ref([
+  { name: 'Usuarios', href: '/users', icon: '👥' },
+  { name: 'Productos', href: '/carga-productos', icon: '📦' }
+])
+
+const toggleAdminMenu = () => {
+  showAdminMenu.value = !showAdminMenu.value
+}
+
+const closeAdminMenu = () => {
+  showAdminMenu.value = false
+}
 
 const logout = async () => {
   try {
@@ -78,26 +101,40 @@ const handlePasswordChangeSuccess = () => {
               >
                 {{ item.name }}
               </router-link>
-              <router-link
-                v-if="currentUser && currentUser.role === 'admin'"
-                to="/users"
-                :class="[
-                  $route.path === '/users'
-                    ? 'border-[#B38B4B] text-[#9E693E]'
-                    : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700',
-                  'inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium'
-                ]"
-              >
-                Usuarios
-              </router-link>
             </div>
-            <router-link 
-              v-if="isAuthenticated"
-              to="/carga-productos"
-              class="btn-primary"
-            >
-              Cargar Productos
-            </router-link>
+            
+            <!-- Menú de Administrador -->
+            <div v-if="isAuthenticated && currentUser && currentUser.role === 'admin'" class="relative admin-menu-container">
+              <button
+                @click="toggleAdminMenu"
+                class="p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200"
+                :class="{ 'bg-gray-100': showAdminMenu }"
+              >
+                <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </button>
+              
+              <!-- Menú desplegable -->
+              <div
+                v-if="showAdminMenu"
+                class="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-50 border border-gray-200"
+                @click="closeAdminMenu"
+              >
+                <router-link
+                  v-for="item in adminMenuItems"
+                  :key="item.name"
+                  :to="item.href"
+                  class="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors duration-150"
+                  :class="{ 'bg-gray-100': $route.path === item.href }"
+                >
+                  <span class="mr-3">{{ item.icon }}</span>
+                  {{ item.name }}
+                </router-link>
+              </div>
+            </div>
+            
             <button 
               v-if="isAuthenticated"
               @click="logout" 

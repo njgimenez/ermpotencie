@@ -1,0 +1,37 @@
+<svg width="400" height="250" viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#9E693E;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D4A574;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fondo -->
+  <rect width="400" height="250" fill="url(#grad1)"/>
+  
+  <!-- Icono de blog -->
+  <g transform="translate(150, 75)">
+    <!-- Documento -->
+    <rect x="0" y="0" width="100" height="120" rx="8" fill="white" opacity="0.9"/>
+    
+    <!-- Líneas de texto -->
+    <rect x="15" y="20" width="70" height="4" rx="2" fill="#9E693E"/>
+    <rect x="15" y="30" width="60" height="4" rx="2" fill="#9E693E"/>
+    <rect x="15" y="40" width="65" height="4" rx="2" fill="#9E693E"/>
+    <rect x="15" y="50" width="55" height="4" rx="2" fill="#9E693E"/>
+    <rect x="15" y="60" width="70" height="4" rx="2" fill="#9E693E"/>
+    <rect x="15" y="70" width="50" height="4" rx="2" fill="#9E693E"/>
+    <rect x="15" y="80" width="65" height="4" rx="2" fill="#9E693E"/>
+    <rect x="15" y="90" width="60" height="4" rx="2" fill="#9E693E"/>
+    
+    <!-- Icono de imagen -->
+    <rect x="15" y="105" width="20" height="15" rx="2" fill="#D4A574"/>
+    <circle cx="25" cy="112.5" r="3" fill="white"/>
+    <polygon points="15,115 20,110 25,115 35,105 35,120 15,120" fill="white"/>
+  </g>
+  
+  <!-- Texto -->
+  <text x="200" y="220" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="16" font-weight="bold">
+    Imagen no disponible
+  </text>
+</svg> 

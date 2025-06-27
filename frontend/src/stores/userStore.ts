@@ -16,6 +16,8 @@ interface Token {
   token_type: string;
 }
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export const useUserStore = defineStore('user', {
   state: () => ({
     users: [] as User[],
@@ -32,7 +34,7 @@ export const useUserStore = defineStore('user', {
         formData.append('username', username)
         formData.append('password', password)
 
-        const response = await axios.post<Token>('https://backend-nameless-pine-2780.fly.dev/auth/token', formData)
+        const response = await axios.post<Token>(`${API_URL}/auth/token`, formData)
         this.token = response.data.access_token
         localStorage.setItem('token', this.token)
         this.isAuthenticated = true
@@ -72,7 +74,7 @@ export const useUserStore = defineStore('user', {
       }
       try {
         axios.defaults.headers.common['Authorization'] = `Bearer ${this.token}`
-        const response = await axios.get<User>('https://backend-nameless-pine-2780.fly.dev/users/me')
+        const response = await axios.get<User>(`${API_URL}/users/me`)
         this.currentUser = response.data
         this.isAuthenticated = true
         console.log('UserStore: Usuario actual obtenido. currentUser =', this.currentUser, 'isAuthenticated =', this.isAuthenticated)
@@ -85,7 +87,7 @@ export const useUserStore = defineStore('user', {
 
     async fetchUsers() {
       try {
-        const response = await axios.get<User[]>('https://backend-nameless-pine-2780.fly.dev/users/')
+        const response = await axios.get<User[]>(`${API_URL}/users/`)
         this.users = response.data
       } catch (error) {
         console.error('UserStore: Error al obtener usuarios:', error)
@@ -95,7 +97,7 @@ export const useUserStore = defineStore('user', {
 
     async createUser(userData: Omit<User, 'id' | 'created_at' | 'is_first_login'> & { password: string }) {
       try {
-        const response = await axios.post<User>('https://backend-nameless-pine-2780.fly.dev/users/', userData)
+        const response = await axios.post<User>(`${API_URL}/users/`, userData)
         this.users.push(response.data)
         return response.data
       } catch (error) {
@@ -106,7 +108,7 @@ export const useUserStore = defineStore('user', {
 
     async updateUser(id: number, userData: Partial<User>) {
       try {
-        const response = await axios.put<User>(`https://backend-nameless-pine-2780.fly.dev/users/${id}`, userData)
+        const response = await axios.put<User>(`${API_URL}/users/${id}`, userData)
         const index = this.users.findIndex(user => user.id === id)
         if (index !== -1) {
           this.users[index] = response.data
@@ -120,7 +122,7 @@ export const useUserStore = defineStore('user', {
 
     async deleteUser(id: number) {
       try {
-        await axios.delete(`https://backend-nameless-pine-2780.fly.dev/users/${id}`)
+        await axios.delete(`${API_URL}/users/${id}`)
         this.users = this.users.filter(user => user.id !== id)
       } catch (error) {
         console.error('UserStore: Error al eliminar usuario:', error)
@@ -130,7 +132,7 @@ export const useUserStore = defineStore('user', {
 
     async changePassword(passwordData: { current_password?: string; new_password: string }) {
       try {
-        await axios.post('https://backend-nameless-pine-2780.fly.dev/users/change-password', passwordData)
+        await axios.post(`${API_URL}/users/change-password`, passwordData)
         await this.fetchCurrentUser()
       } catch (error) {
         console.error('UserStore: Error al cambiar contraseña:', error)

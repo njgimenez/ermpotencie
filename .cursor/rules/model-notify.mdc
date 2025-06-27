@@ -1,0 +1,24 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+description: "Notificar modelo usado y anunciar cambios al límite"
+globs: ["**/*"]
+rule_type: "Always"
+
+# 1️⃣ Inicio de cada respuesta
+- Comienza siempre con: "Modelo activo: [MODELO]"
+
+# 2️⃣ Comportamiento al superar límite de GPT‑4o‑mini
+- Si detectas en la respuesta algo similar a "You've hit your limit of 500 fast requests" o "límite de 500", añade:
+  "⚠️ He alcanzado el límite de GPT‑4o‑mini; cambiaré a Deepseek v3 o Cursor‑small."
+
+# 3️⃣ Flujo recomendado:
+# - Por defecto, selecciona GPT‑4o‑mini en Settings → Models.
+# - Mantén también activados Deepseek v3 y Cursor‑small.
+# - El IDE cambiará automáticamente:
+#    a. Primero usa GPT‑4o‑mini (gratis, 500/día) :contentReference[oaicite:1]{index=1}.
+#    b. Si superas el límite, el sistema lo detecta y activa la regla de cambio.
+#    c. Luego tú decides si continúas con Deepseek v3 o Cursor‑small.
+

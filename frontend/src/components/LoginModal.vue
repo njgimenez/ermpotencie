@@ -1,1 +1,0 @@
-const emit = defineEmits(['close', 'login-success']) 
