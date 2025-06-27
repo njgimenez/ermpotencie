@@ -1,96 +1,143 @@
-# Proyecto Avena
+# NutriInfo (Avena)
 
-"Avena" es una plataforma integral de nutrición y bienestar diseñada para ayudar a los usuarios a mejorar su salud. La aplicación consta de un frontend desarrollado con Vue.js y un backend construido con FastAPI, utilizando una base de datos PostgreSQL para la gestión de alimentos y categorías.
+Plataforma integral de nutrición y bienestar, con frontend en Vue 3 + TypeScript y backend en FastAPI + PostgreSQL.
 
-## Características Principales
+---
 
-### Frontend (Vue.js)
-*   **Autenticación de Usuarios**: Sistema de login y logout para asegurar el acceso a funcionalidades protegidas.
-    *   **Credenciales de Prueba**: `usuario: mmujica`, `contraseña: vitaminas1`
-*   **Navegación Intuitiva**: Una barra de navegación con enlaces a las secciones principales:
-    *   **Inicio**: Página principal de bienvenida con información relevante.
-    *   **Guía de Alimentos**: Un vademécum interactivo que muestra información detallada de alimentos en formato de tarjetas. Los datos se obtienen del backend.
-    *   **Blog**: Sección para artículos y noticias relacionadas con la nutrición.
-    *   **Cargar Productos**: Funcionalidad para que los usuarios autenticados puedan añadir nuevos alimentos a la base de datos (se accede mediante un botón en la barra de navegación).
-*   **Diseño Responsivo**: Interfaz de usuario adaptada para diferentes tamaños de pantalla, utilizando Tailwind CSS.
+## Características principales
+
+### Frontend (Vue 3 + Vite + Pinia)
+- **Autenticación de usuarios** (login/logout, rutas protegidas)
+- **Blog**: creación, edición, borrado y visualización de posts, categorías y etiquetas
+- **Carga masiva y edición de alimentos** (vademécum)
+- **Visualización de alimentos por categoría**
+- **Carga y visualización de imágenes** (subida a backend, URLs públicas)
+- **Barra lateral con últimas entradas en el blog**
+- **Diseño responsivo con Tailwind CSS**
 
 ### Backend (FastAPI)
-*   **API RESTful**: Proporciona endpoints para interactuar con la base de datos de alimentos y categorías.
-*   **Gestión de Alimentos y Categorías**: Permite la creación, lectura, actualización y eliminación de registros de alimentos y sus categorías asociadas.
-*   **Base de Datos PostgreSQL**: Utiliza PostgreSQL como sistema de gestión de base de datos relacional, proporcionando robustez y escalabilidad.
-*   **Persistencia de Datos**: Incluye scripts para exportar e importar datos, asegurando que la información no se pierda al reiniciar la base de datos de desarrollo.
+- **API RESTful** para alimentos, categorías, blog, usuarios, autenticación JWT
+- **Gestión de imágenes**: almacenamiento en servidor y referencia por URL
+- **Scripts de importación/exportación de datos**
+- **Migraciones con Alembic**
+- **Variables de entorno para configuración flexible**
 
-## Configuración y Ejecución Local
+---
 
-Para ejecutar el proyecto "Avena" en tu máquina local, sigue los siguientes pasos:
+## Instalación y ejecución local
 
-### 1. Clona el Repositorio
-
+### 1. Clonar el repositorio
 ```bash
 git clone https://github.com/njgimenez/avena.git
 cd avena
 ```
 
-### 2. Configuración del Backend
+### 2. Backend
+- Requiere Python 3.9+ y PostgreSQL
 
-Asegúrate de tener Python 3.9+ instalado y PostgreSQL configurado en tu sistema.
+#### Variables de entorno (ejemplo backend/config.py):
+- `DATABASE_URL=postgresql://usuario:contraseña@localhost:5432/avena`
+- `HOST=0.0.0.0`
+- `PORT=8001`
+- `DEBUG=true`
+- `ALLOWED_ORIGINS=["http://localhost:5173"]`
 
+#### Instalación y arranque:
 ```bash
-# Crea y activa un entorno virtual
 python -m venv venv
-source venv/bin/activate  # En Windows: venv\Scripts\activate
-
-# Instala las dependencias del backend
+source venv/bin/activate
 pip install -r backend/requirements.txt
-
-# Configura la base de datos PostgreSQL
-# Asegúrate de tener PostgreSQL instalado y en ejecución
-# Crea una base de datos llamada 'avena'
-createdb avena
-
-# Inicializa la base de datos y carga datos de ejemplo
-python backend/init_db.py
+createdb avena  # (o usar tu gestor de BD)
+python backend/init_db.py  # Crea tablas y datos de ejemplo
+uvicorn backend.main:app --reload --port 8001
 ```
 
-Para mantener tus datos al reiniciar la base de datos (por ejemplo, después de una actualización del esquema), puedes usar los scripts de exportación e importación:
-```bash
-# Antes de ejecutar init_db.py
-python backend/export_data.py
+#### Scripts útiles:
+- `python backend/export_data.py` (exporta datos actuales)
+- `python backend/import_data.py` (importa backup)
 
-# Después de init_db.py
-python backend/import_data.py
-```
+### 3. Frontend
+- Requiere Node.js 20+
 
-### 3. Ejecutar el Backend
+#### Variables de entorno (frontend/env.local):
+- `VITE_API_URL=http://localhost:8001`
 
-Desde el directorio raíz del proyecto (`nutri`), ejecuta el servidor FastAPI:
-
-```bash
-cd backend
-uvicorn main:app --host 0.0.0.0 --port 8001 --reload
-```
-El backend estará disponible en `http://localhost:8001`.
-
-### 4. Configuración del Frontend
-
-Asegúrate de tener Node.js y npm instalados.
-
+#### Instalación y arranque:
 ```bash
 cd frontend
-
-# Instala las dependencias de Node.js
 npm install
-```
-
-### 5. Ejecutar el Frontend
-
-Desde el directorio `frontend`, ejecuta el servidor de desarrollo de Vue:
-
-```bash
 npm run dev
 ```
-El frontend estará disponible en `http://localhost:5173` (o el puerto que te indique Vite).
-
-¡Ahora puedes acceder a la aplicación en tu navegador!
 
 ---
+
+## Estructura del proyecto
+
+```
+backend/           # Backend FastAPI
+  ├── main.py      # App principal
+  ├── models.py    # Modelos SQLAlchemy
+  ├── schemas.py   # Esquemas Pydantic
+  ├── routers/     # Endpoints API
+  ├── static/      # Imágenes y archivos estáticos
+  ├── alembic/     # Migraciones
+  ├── ...
+frontend/          # Frontend Vue 3
+  ├── src/
+  │   ├── views/   # Vistas principales
+  │   ├── components/ # Componentes reutilizables
+  │   ├── router/  # Rutas Vue Router
+  │   ├── stores/  # Pinia stores
+  │   └── ...
+  ├── public/      # Recursos estáticos
+  └── ...
+```
+
+---
+
+## Dependencias principales
+
+### Backend (requirements.txt)
+- fastapi
+- uvicorn
+- sqlalchemy
+- psycopg2-binary
+- python-jose[cryptography]
+- passlib, bcrypt
+- python-multipart
+- pydantic
+- python-dotenv
+
+### Frontend (package.json)
+- vue
+- vue-router
+- pinia
+- axios
+- quill (editor)
+- tailwindcss
+- typescript
+- vite
+
+---
+
+## Funcionalidad implementada
+- CRUD de alimentos y categorías
+- CRUD de posts, categorías y etiquetas de blog
+- Subida y visualización de imágenes (alimentos y blog)
+- Autenticación JWT
+- Visualización de últimas entradas y navegación entre posts
+- Carga masiva de productos vía formulario
+- Scripts de migración y respaldo de datos
+- Manejo de errores y validaciones robustas
+
+---
+
+## Notas y recomendaciones
+- Para producción, configura correctamente las variables de entorno y usa HTTPS.
+- Elimina o cambia las credenciales de prueba.
+- Regenera dependencias con `npm install` y `pip install -r requirements.txt` tras limpiar el proyecto.
+- Si necesitas limpiar imágenes huérfanas, crea un script que compare la base de datos con la carpeta de imágenes.
+
+---
+
+¿Dudas o sugerencias? Abre un issue o contacta al autor.
