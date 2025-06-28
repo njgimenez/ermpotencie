@@ -6,7 +6,7 @@ from sqlalchemy.orm import sessionmaker
 
 # Usar la variable de entorno DATABASE_URL si existe, o la URL de Supabase como fallback para producción
 # Usar el connection pooler de Supabase para mejor conectividad
-SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres.hXf9eUcE0EQT9eK8@aws-0-us-east-1.pooler.supabase.com:6543/postgres?sslmode=require")
+SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://postgres:hXf9eUcE0EQT9eK8@db.twrrzdqctkxiwbwrlque.supabase.co:5432/postgres")
 
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
