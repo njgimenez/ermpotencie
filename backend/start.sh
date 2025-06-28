@@ -3,6 +3,10 @@
 # Script de inicio para la aplicación
 echo "🚀 Iniciando NutriInfo Backend..."
 
+# Arreglar esquema de la base de datos primero
+echo "🔧 Arreglando esquema de la base de datos..."
+python fix_schema_only.py
+
 # Ejecutar inicialización de la base de datos
 echo "📊 Inicializando base de datos..."
 python init_db.py
