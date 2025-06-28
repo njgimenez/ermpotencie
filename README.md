@@ -2,6 +2,11 @@
 
 Plataforma integral de nutrición y bienestar, con frontend en Vue 3 + TypeScript y backend en FastAPI + PostgreSQL.
 
+**🌐 URLs de Producción:**
+- **Frontend**: https://avena-nine.vercel.app
+- **Backend API**: https://nutri-backend.fly.dev
+- **Documentación API**: https://nutri-backend.fly.dev/docs
+
 ---
 
 ## Características principales
@@ -16,56 +21,108 @@ Plataforma integral de nutrición y bienestar, con frontend en Vue 3 + TypeScrip
 - **Diseño responsivo con Tailwind CSS**
 
 ### Backend (FastAPI)
-- **API RESTful** para alimentos, categorías, blog, usuarios, autenticación JWT
-- **Gestión de imágenes**: almacenamiento en servidor y referencia por URL
-- **Scripts de importación/exportación de datos**
-- **Migraciones con Alembic**
-- **Variables de entorno para configuración flexible**
+- **API RESTful** para alimentos, blog, usuarios y autenticación
+- **Base de datos PostgreSQL** (Supabase en producción)
+- **Autenticación JWT** con tokens de acceso
+- **Subida de imágenes** con almacenamiento en servidor
+- **Migración automática de datos** al iniciar
+- **CORS configurado** para frontend
+- **Documentación automática** con Swagger UI
 
 ---
 
-## Instalación y ejecución local
+## Tecnologías utilizadas
 
-### 1. Clonar el repositorio
+### Frontend
+- **Vue 3** con Composition API
+- **TypeScript** para tipado estático
+- **Vite** como bundler y dev server
+- **Pinia** para gestión de estado
+- **Vue Router** para navegación
+- **Tailwind CSS** para estilos
+- **Quill** para editor de texto rico
+- **Axios** para peticiones HTTP
+
+### Backend
+- **FastAPI** framework web
+- **SQLAlchemy** ORM
+- **PostgreSQL** base de datos
+- **Alembic** para migraciones
+- **Pydantic** para validación de datos
+- **JWT** para autenticación
+- **Python-multipart** para subida de archivos
+- **Uvicorn** servidor ASGI
+
+### Infraestructura
+- **Vercel** - Despliegue del frontend
+- **Fly.io** - Despliegue del backend
+- **Supabase** - Base de datos PostgreSQL en la nube
+
+---
+
+## Instalación y desarrollo local
+
+### Prerrequisitos
+- Node.js 18+ y npm
+- Python 3.12+
+- PostgreSQL (local o Supabase)
+
+### Backend
+
+1. **Clonar el repositorio:**
 ```bash
-git clone https://github.com/njgimenez/avena.git
-cd avena
+git clone <repository-url>
+cd nutri/backend
 ```
 
-### 2. Backend
-- Requiere Python 3.9+ y PostgreSQL
-
-#### Variables de entorno (ejemplo backend/config.py):
-- `DATABASE_URL=postgresql://usuario:contraseña@localhost:5432/avena`
-- `HOST=0.0.0.0`
-- `PORT=8001`
-- `DEBUG=true`
-- `ALLOWED_ORIGINS=["http://localhost:5173"]`
-
-#### Instalación y arranque:
+2. **Crear entorno virtual:**
 ```bash
 python -m venv venv
-source venv/bin/activate
-pip install -r backend/requirements.txt
-createdb avena  # (o usar tu gestor de BD)
-python backend/init_db.py  # Crea tablas y datos de ejemplo
-uvicorn backend.main:app --reload --port 8001
+source venv/bin/activate  # Linux/Mac
+# o
+venv\Scripts\activate  # Windows
 ```
 
-#### Scripts útiles:
-- `python backend/export_data.py` (exporta datos actuales)
-- `python backend/import_data.py` (importa backup)
+3. **Instalar dependencias:**
+```bash
+pip install -r requirements.txt
+```
 
-### 3. Frontend
-- Requiere Node.js 20+
+4. **Configurar variables de entorno:**
+```bash
+# Crear archivo .env.development
+DATABASE_URL="postgresql://usuario:password@localhost:5432/nutrinfo"
+ENV="development"
+DEBUG="true"
+ALLOWED_ORIGINS="http://localhost:5173"
+```
 
-#### Variables de entorno (frontend/env.local):
-- `VITE_API_URL=http://localhost:8001`
+5. **Ejecutar migraciones:**
+```bash
+alembic upgrade head
+```
 
-#### Instalación y arranque:
+6. **Iniciar servidor:**
+```bash
+uvicorn main:app --reload --port 8001
+```
+
+### Frontend
+
+1. **Instalar dependencias:**
 ```bash
 cd frontend
 npm install
+```
+
+2. **Configurar variables de entorno:**
+```bash
+# Crear archivo env.local
+VITE_API_URL=http://localhost:8001
+```
+
+3. **Iniciar servidor de desarrollo:**
+```bash
 npm run dev
 ```
 
@@ -74,70 +131,114 @@ npm run dev
 ## Estructura del proyecto
 
 ```
-backend/           # Backend FastAPI
-  ├── main.py      # App principal
-  ├── models.py    # Modelos SQLAlchemy
-  ├── schemas.py   # Esquemas Pydantic
-  ├── routers/     # Endpoints API
-  ├── static/      # Imágenes y archivos estáticos
-  ├── alembic/     # Migraciones
-  ├── ...
-frontend/          # Frontend Vue 3
-  ├── src/
-  │   ├── views/   # Vistas principales
-  │   ├── components/ # Componentes reutilizables
-  │   ├── router/  # Rutas Vue Router
-  │   ├── stores/  # Pinia stores
-  │   └── ...
-  ├── public/      # Recursos estáticos
-  └── ...
+nutri/
+├── backend/                 # API FastAPI
+│   ├── routers/            # Endpoints de la API
+│   ├── static/             # Archivos estáticos (imágenes)
+│   ├── alembic/            # Migraciones de base de datos
+│   ├── main.py             # Punto de entrada
+│   ├── models.py           # Modelos SQLAlchemy
+│   ├── schemas.py          # Esquemas Pydantic
+│   ├── database.py         # Configuración de BD
+│   ├── config.py           # Configuración general
+│   ├── requirements.txt    # Dependencias Python
+│   ├── Dockerfile          # Configuración Docker
+│   └── fly.toml           # Configuración Fly.io
+├── frontend/               # Aplicación Vue 3
+│   ├── src/
+│   │   ├── components/     # Componentes Vue
+│   │   ├── views/          # Páginas/Vistas
+│   │   ├── router/         # Configuración de rutas
+│   │   ├── stores/         # Stores Pinia
+│   │   ├── assets/         # Recursos estáticos
+│   │   └── main.ts         # Punto de entrada
+│   ├── public/             # Archivos públicos
+│   ├── package.json        # Dependencias Node.js
+│   └── vite.config.ts      # Configuración Vite
+└── README.md
 ```
 
 ---
 
-## Dependencias principales
+## Variables de entorno
 
-### Backend (requirements.txt)
-- fastapi
-- uvicorn
-- sqlalchemy
-- psycopg2-binary
-- python-jose[cryptography]
-- passlib, bcrypt
-- python-multipart
-- pydantic
-- python-dotenv
+### Backend (.env.development)
+```env
+DATABASE_URL=postgresql://usuario:password@localhost:5432/nutrinfo
+ENV=development
+DEBUG=true
+ALLOWED_ORIGINS=http://localhost:5173
+HOST=0.0.0.0
+PORT=8001
+```
 
-### Frontend (package.json)
-- vue
-- vue-router
-- pinia
-- axios
-- quill (editor)
-- tailwindcss
-- typescript
-- vite
+### Frontend (env.local)
+```env
+VITE_API_URL=http://localhost:8001
+```
 
 ---
 
-## Funcionalidad implementada
-- CRUD de alimentos y categorías
-- CRUD de posts, categorías y etiquetas de blog
-- Subida y visualización de imágenes (alimentos y blog)
-- Autenticación JWT
-- Visualización de últimas entradas y navegación entre posts
-- Carga masiva de productos vía formulario
-- Scripts de migración y respaldo de datos
-- Manejo de errores y validaciones robustas
+## Despliegue
+
+### Backend en Fly.io
+1. Instalar Fly CLI: `curl -L https://fly.io/install.sh | sh`
+2. Login: `flyctl auth login`
+3. Configurar variables de entorno: `flyctl secrets set DATABASE_URL="..." ENV="production"`
+4. Desplegar: `flyctl deploy`
+
+### Frontend en Vercel
+1. Instalar Vercel CLI: `npm i -g vercel`
+2. Login: `vercel login`
+3. Configurar variables de entorno en dashboard de Vercel
+4. Desplegar: `vercel --prod`
 
 ---
 
-## Notas y recomendaciones
-- Para producción, configura correctamente las variables de entorno y usa HTTPS.
-- Elimina o cambia las credenciales de prueba.
-- Regenera dependencias con `npm install` y `pip install -r requirements.txt` tras limpiar el proyecto.
-- Si necesitas limpiar imágenes huérfanas, crea un script que compare la base de datos con la carpeta de imágenes.
+## API Endpoints principales
+
+### Autenticación
+- `POST /auth/login` - Iniciar sesión
+- `POST /auth/register` - Registrar usuario
+- `GET /auth/me` - Obtener usuario actual
+
+### Blog
+- `GET /blog/` - Listar posts
+- `POST /blog/` - Crear post
+- `GET /blog/{id}` - Obtener post
+- `PUT /blog/{id}` - Actualizar post
+- `DELETE /blog/{id}` - Eliminar post
+
+### Alimentos
+- `GET /alimentos/` - Listar alimentos
+- `POST /alimentos/` - Crear alimento
+- `PUT /alimentos/{id}` - Actualizar alimento
+- `DELETE /alimentos/{id}` - Eliminar alimento
+
+### Imágenes
+- `POST /upload-image/` - Subir imagen
+- `GET /static/images/{filename}` - Obtener imagen
 
 ---
 
-¿Dudas o sugerencias? Abre un issue o contacta al autor.
+## Contribución
+
+1. Fork el proyecto
+2. Crear rama feature: `git checkout -b feature/nueva-funcionalidad`
+3. Commit cambios: `git commit -m 'feat: agregar nueva funcionalidad'`
+4. Push a la rama: `git push origin feature/nueva-funcionalidad`
+5. Abrir Pull Request
+
+---
+
+## Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
+
+---
+
+## Soporte
+
+Para soporte técnico o preguntas, contactar a través de:
+- Email: njgimenez@gmail.com
+- GitHub Issues: [Crear issue](https://github.com/njgimenez/avena/issues)
