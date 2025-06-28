@@ -3,6 +3,7 @@ from models import Base, Categoria, Alimento, User, BlogPost
 from database import engine, SessionLocal
 from auth import get_password_hash
 from datetime import datetime, timedelta
+from sqlalchemy.sql import text
 
 # Eliminar tablas existentes (¡solo para desarrollo!)
 Base.metadata.drop_all(bind=engine)
@@ -229,6 +230,11 @@ blog_posts_data = [
 
 def init_db():
     try:
+        # Verificar conexión a la base de datos
+        print("🔍 Verificando conexión a la base de datos...")
+        db.execute(text("SELECT 1"))
+        print("✅ Conexión a la base de datos establecida")
+        
         # Insertar categorías
         for categoria_data in categorias:
             categoria = Categoria(**categoria_data)
@@ -271,9 +277,13 @@ def init_db():
             
     except Exception as e:
         print(f"❌ Error al inicializar la base de datos: {e}")
+        print("🔄 Continuando sin inicializar datos...")
         db.rollback()
+        return False
     finally:
         db.close()
+    
+    return True
 
 if __name__ == "__main__":
     init_db()

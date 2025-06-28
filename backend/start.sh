@@ -11,7 +11,8 @@ python init_db.py
 if [ $? -eq 0 ]; then
     echo "✅ Base de datos inicializada correctamente"
 else
-    echo "⚠️  La base de datos ya existe o hubo un error (esto es normal en redeploys)"
+    echo "⚠️  La base de datos ya existe o hubo un error de conexión (esto es normal en redeploys)"
+    echo "🔄 Continuando con el arranque de la aplicación..."
 fi
 
 # Iniciar la aplicación
