@@ -1,0 +1,10 @@
+{
+  "env": {
+    "VITE_API_URL": "https://nutri-backend.fly.dev"
+  },
+  "build": {
+    "env": {
+      "VITE_API_URL": "https://nutri-backend.fly.dev"
+    }
+  }
+} 
