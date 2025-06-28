@@ -68,6 +68,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import axios from 'axios'
+import { apiEndpoints } from '../config/api'
 
 interface Categoria {
   id: number
@@ -92,7 +93,7 @@ const searchQuery = ref('')
 
 const fetchCategorias = async () => {
   try {
-    const response = await axios.get('http://localhost:8001/categorias/')
+    const response = await axios.get(apiEndpoints.categorias.list())
     categorias.value = response.data
   } catch (error) {
     console.error('Error al cargar categorías:', error)
@@ -101,7 +102,7 @@ const fetchCategorias = async () => {
 
 const fetchAlimentos = async () => {
   try {
-    const response = await axios.get('http://localhost:8001/alimentos/')
+    const response = await axios.get(apiEndpoints.alimentos.list())
     alimentos.value = response.data
   } catch (error) {
     console.error('Error al cargar alimentos:', error)
@@ -111,7 +112,7 @@ const fetchAlimentos = async () => {
 const selectCategoria = async (categoria: Categoria) => {
   selectedCategoria.value = categoria
   try {
-    const response = await axios.get(`http://localhost:8001/alimentos/categoria/${categoria.id}`)
+    const response = await axios.get(apiEndpoints.alimentos.byCategory(categoria.id))
     alimentos.value = response.data
   } catch (error) {
     console.error('Error al cargar alimentos por categoría:', error)
@@ -125,7 +126,7 @@ const searchAlimentos = async () => {
   }
   
   try {
-    const response = await axios.get(`http://localhost:8001/alimentos/`)
+    const response = await axios.get(apiEndpoints.alimentos.list())
     alimentos.value = response.data.filter((alimento: Alimento) =>
       alimento.nombre.toLowerCase().includes(searchQuery.value.toLowerCase())
     )

@@ -240,6 +240,7 @@
 import { ref, onMounted } from 'vue';
 import ImageUploadModal from './ImageUploadModal.vue';
 import ImageModal from './ImageModal.vue'; // Importar el componente ImageModal
+import { apiEndpoints } from '../config/api';
 
 interface Producto {
   nombre: string;
@@ -322,7 +323,7 @@ const handleImageSelected = async (payload: { type: string; data: File | string 
     formData.append('file', payload.data as File);
 
     try {
-      const response = await fetch('http://localhost:8001/upload-image/', {
+      const response = await fetch(apiEndpoints.upload.image(), {
         method: 'POST',
         body: formData,
       });
@@ -350,7 +351,7 @@ const enviarProductos = async () => {
   }
 
   try {
-    const response = await fetch('http://localhost:8001/alimentos/bulk', {
+    const response = await fetch(apiEndpoints.alimentos.bulk(), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -372,7 +373,7 @@ const enviarProductos = async () => {
 
 onMounted(async () => {
   try {
-    const response = await fetch('http://localhost:8001/categorias/');
+    const response = await fetch(apiEndpoints.categorias.list());
     categorias.value = await response.json();
   } catch (error) {
     console.error('Error al cargar categorías:', error);

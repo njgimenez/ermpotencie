@@ -237,6 +237,7 @@ import { ref, onMounted, onBeforeUnmount, computed } from 'vue';
 import { useRouter } from 'vue-router';
 import Quill from 'quill';
 import 'quill/dist/quill.snow.css'; // Importa el tema Snow de Quill
+import { apiEndpoints } from '../config/api';
 
 const router = useRouter();
 
@@ -425,7 +426,7 @@ const handleFileUpload = async (event: Event) => {
       const formData = new FormData();
       formData.append('file', file);
       try {
-        const response = await fetch('http://localhost:8001/upload-image/', {
+        const response = await fetch(apiEndpoints.upload.image(), {
           method: 'POST',
           body: formData,
         });

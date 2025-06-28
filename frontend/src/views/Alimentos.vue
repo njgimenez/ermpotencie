@@ -20,6 +20,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
+import { apiEndpoints } from '../config/api'
 
 interface Alimento {
   id: number
@@ -36,7 +37,7 @@ const alimentos = ref<Alimento[]>([])
 
 const fetchAlimentos = async () => {
   try {
-    const response = await fetch('http://localhost:8001/alimentos/')
+    const response = await fetch(apiEndpoints.alimentos.list())
     const data = await response.json()
     alimentos.value = data
   } catch (error) {

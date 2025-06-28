@@ -360,6 +360,7 @@ import { ref, onMounted, onBeforeUnmount, computed } from 'vue';
 import { useRouter, useRoute } from 'vue-router';
 import Quill from 'quill';
 import 'quill/dist/quill.snow.css';
+import { apiEndpoints } from '../config/api';
 
 const router = useRouter();
 const route = useRoute();
@@ -635,7 +636,7 @@ const handleFileUpload = async (event: Event) => {
       const formData = new FormData();
       formData.append('file', file);
       try {
-        const response = await fetch('http://localhost:8001/upload-image/', {
+        const response = await fetch(apiEndpoints.upload.image(), {
           method: 'POST',
           body: formData,
         });

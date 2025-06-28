@@ -109,6 +109,7 @@
 import { ref, computed, onMounted } from 'vue'
 import axios from 'axios'
 import ImageModal from '../components/ImageModal.vue'
+import { API_URL, apiEndpoints } from '../config/api'
 
 interface Categoria {
   id: number
@@ -164,8 +165,6 @@ const alimentosPaginados = computed(() => {
   return alimentosFiltrados.value.slice(start, end)
 })
 
-const backendBaseUrl = 'http://localhost:8001';
-
 const generateSampleAlimentos = () => {
   const sampleData = [
     { id: 1, nombre: 'Leche Deslactosada', marca: 'Santa Clara', porcion: '100 ml', calorias: 50, imagen: '/static/images/cropped_image_1.png', categoria_id: 1, categoria_nombre: 'Lácteos' },
@@ -186,8 +185,8 @@ const cargarDatos = async () => {
   try {
     error.value = '';
     const [alimentosRes, categoriasRes] = await Promise.all([
-      axios.get(`${backendBaseUrl}/alimentos/`),
-      axios.get(`${backendBaseUrl}/categorias/`)
+      axios.get(apiEndpoints.alimentos.list()),
+      axios.get(apiEndpoints.categorias.list())
     ]);
     alimentos.value = alimentosRes.data.map((item: any) => ({
       ...item,
@@ -195,7 +194,7 @@ const cargarDatos = async () => {
       imagen: item.imagen
         ? (item.imagen.startsWith('http://') || item.imagen.startsWith('https://')
             ? item.imagen
-            : `${backendBaseUrl}${item.imagen}`)
+            : `${API_URL}${item.imagen}`)
         : 'https://via.placeholder.com/100',
     }));
     categorias.value = categoriasRes.data;
