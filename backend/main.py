@@ -9,7 +9,7 @@ import models
 from database import engine
 from routers import blog, auth, users, alimentos, categorias, tags, blog_categories
 from import_data import import_data # Importar la función de importación
-from config import ALLOWED_ORIGINS, DEBUG
+from config import ALLOWED_ORIGINS, DEBUG, HOST, PORT
 
 # Crear todas las tablas definidas en models.py
 models.Base.metadata.create_all(bind=engine)
@@ -51,7 +51,7 @@ def get_db():
 
 @app.get("/", response_class=HTMLResponse)
 async def read_root():
-    return "<h1>Bienvenido al backend de Avoo!</h1>"
+    return "<h1>Bienvenido al backend de NutriInfo!</h1>"
 
 @app.post("/upload-image/")
 async def upload_image(file: UploadFile = File(...)):
@@ -72,8 +72,8 @@ async def upload_image(file: UploadFile = File(...)):
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Could not upload file: {e}")
 
-    # Construye la URL pública de la imagen
-    # Asegúrate de que esta URL sea accesible desde el frontend
-    image_url = f"http://localhost:8001/static/images/uploads/{unique_filename}"
+    # Construye la URL pública de la imagen usando variables de entorno
+    base_url = os.getenv("BASE_URL", f"http://{HOST}:{PORT}")
+    image_url = f"{base_url}/static/images/uploads/{unique_filename}"
     
     return {"url": image_url} 
