@@ -11,11 +11,21 @@ from routers import blog, auth, users, alimentos, categorias, tags, blog_categor
 from import_data import import_data # Importar la función de importación
 from config import ALLOWED_ORIGINS, DEBUG, HOST, PORT
 
-# Crear todas las tablas definidas en models.py
-models.Base.metadata.create_all(bind=engine)
+# Crear todas las tablas definidas en models.py con manejo de errores
+try:
+    models.Base.metadata.create_all(bind=engine)
+    print("✅ Tablas de la base de datos creadas exitosamente")
+except Exception as e:
+    print(f"⚠️ Error al crear tablas de la base de datos: {e}")
+    print("🔄 Continuando sin crear tablas...")
 
-# Importar datos de respaldo al iniciar la aplicación
-import_data()
+# Importar datos de respaldo al iniciar la aplicación con manejo de errores
+try:
+    import_data()
+    print("✅ Datos importados exitosamente")
+except Exception as e:
+    print(f"⚠️ Error al importar datos: {e}")
+    print("🔄 Continuando sin importar datos...")
 
 app = FastAPI(title="NutriInfo API", debug=DEBUG)
 
