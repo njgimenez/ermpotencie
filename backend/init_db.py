@@ -4,9 +4,70 @@ from database import engine, SessionLocal
 from auth import get_password_hash
 from datetime import datetime, timedelta
 from sqlalchemy.sql import text
+from sqlalchemy import inspect
+import os
 
-# Eliminar tablas existentes (¡solo para desarrollo!)
-Base.metadata.drop_all(bind=engine)
+def fix_database_schema():
+    """Arreglar el esquema de la base de datos agregando columnas faltantes"""
+    print("🔧 Verificando y arreglando esquema de la base de datos...")
+    
+    try:
+        # Obtener columnas existentes
+        inspector = inspect(engine)
+        columns = inspector.get_columns('blog_posts')
+        existing_columns = [col['name'] for col in columns]
+        
+        print(f"📋 Columnas existentes en blog_posts: {', '.join(existing_columns)}")
+        
+        # Definir las columnas que deberían existir
+        required_columns = {
+            'excerpt': 'ALTER TABLE blog_posts ADD COLUMN excerpt TEXT;',
+            'image_url': 'ALTER TABLE blog_posts ADD COLUMN image_url VARCHAR;',
+            'status': 'ALTER TABLE blog_posts ADD COLUMN status VARCHAR NOT NULL DEFAULT \'draft\';',
+            'publish_date': 'ALTER TABLE blog_posts ADD COLUMN publish_date TIMESTAMP WITH TIME ZONE;',
+            'published_at': 'ALTER TABLE blog_posts ADD COLUMN published_at TIMESTAMP WITH TIME ZONE;',
+            'last_updated_at': 'ALTER TABLE blog_posts ADD COLUMN last_updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP;',
+            'category': 'ALTER TABLE blog_posts ADD COLUMN category VARCHAR;',
+            'author_name': 'ALTER TABLE blog_posts ADD COLUMN author_name VARCHAR;',
+            'meta_description': 'ALTER TABLE blog_posts ADD COLUMN meta_description TEXT;',
+            'featured': 'ALTER TABLE blog_posts ADD COLUMN featured BOOLEAN DEFAULT FALSE;',
+            'allow_comments': 'ALTER TABLE blog_posts ADD COLUMN allow_comments BOOLEAN DEFAULT TRUE;',
+            'pin_to_top': 'ALTER TABLE blog_posts ADD COLUMN pin_to_top BOOLEAN DEFAULT FALSE;',
+            'blog_category_id': 'ALTER TABLE blog_posts ADD COLUMN blog_category_id INTEGER REFERENCES blog_categories(id);'
+        }
+        
+        added_columns = []
+        
+        with engine.connect() as conn:
+            for column_name, sql in required_columns.items():
+                if column_name not in existing_columns:
+                    try:
+                        conn.execute(text(sql))
+                        added_columns.append(column_name)
+                        print(f"✅ Agregada columna: {column_name}")
+                    except Exception as e:
+                        print(f"⚠️  Error agregando columna {column_name}: {e}")
+            
+            conn.commit()
+        
+        if added_columns:
+            print(f"✅ Se agregaron {len(added_columns)} columnas: {', '.join(added_columns)}")
+        else:
+            print("✅ Todas las columnas ya existen")
+            
+    except Exception as e:
+        print(f"⚠️  Error verificando esquema: {e}")
+
+# Arreglar esquema antes de continuar
+fix_database_schema()
+
+# Solo eliminar tablas en desarrollo (no en producción)
+if os.getenv('ENVIRONMENT') == 'development':
+    print("🗑️  Eliminando tablas existentes (solo en desarrollo)...")
+    Base.metadata.drop_all(bind=engine)
+    print("✅ Tablas eliminadas")
+else:
+    print("🔒 Modo producción: no se eliminan tablas existentes")
 
 # Crear la base de datos y las tablas
 Base.metadata.create_all(bind=engine)
