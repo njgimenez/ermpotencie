@@ -7,10 +7,10 @@
       "VITE_API_URL": "https://nutri-backend.fly.dev"
     }
   },
-  "routes": [
+  "rewrites": [
     {
-      "src": "/(.*)",
-      "dest": "/index.html"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ],
   "headers": [
