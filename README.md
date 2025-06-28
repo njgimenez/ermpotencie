@@ -3,7 +3,7 @@
 Plataforma integral de nutrición y bienestar, con frontend en Vue 3 + TypeScript y backend en FastAPI + PostgreSQL.
 
 **🌐 URLs de Producción:**
-- **Frontend**: https://avena-nine.vercel.app
+- **Frontend**: https://avena-njgimenez-7041-nelson-gimenezs-projects.vercel.app
 - **Backend API**: https://nutri-backend.fly.dev
 - **Documentación API**: https://nutri-backend.fly.dev/docs
 
