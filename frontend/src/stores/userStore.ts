@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import axios from 'axios'
+import { API_URL } from '../config/api'
 
 interface User {
   id: number;
@@ -15,8 +16,6 @@ interface Token {
   access_token: string;
   token_type: string;
 }
-
-const API_URL = import.meta.env.VITE_API_URL;
 
 export const useUserStore = defineStore('user', {
   state: () => ({
