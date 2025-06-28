@@ -19,6 +19,9 @@ COPY . .
 # Crear directorio para imágenes estáticas
 RUN mkdir -p static/images/uploads
 
+# Hacer ejecutable el script de inicio
+RUN chmod +x start.sh
+
 # Establecer el entorno de producción
 ENV ENV=production
 ENV DEBUG=false
@@ -26,5 +29,5 @@ ENV DEBUG=false
 # Exponer el puerto
 EXPOSE 8001
 
-# Arrancar FastAPI con uvicorn
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
+# Usar el script de inicio
+CMD ["./start.sh"]

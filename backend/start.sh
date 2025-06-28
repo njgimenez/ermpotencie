@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# Script de inicio para la aplicación
+echo "🚀 Iniciando NutriInfo Backend..."
+
+# Ejecutar inicialización de la base de datos
+echo "📊 Inicializando base de datos..."
+python init_db.py
+
+# Verificar si la inicialización fue exitosa
+if [ $? -eq 0 ]; then
+    echo "✅ Base de datos inicializada correctamente"
+else
+    echo "⚠️  La base de datos ya existe o hubo un error (esto es normal en redeploys)"
+fi
+
+# Iniciar la aplicación
+echo "🌐 Iniciando servidor FastAPI..."
+exec uvicorn main:app --host 0.0.0.0 --port 8001 
