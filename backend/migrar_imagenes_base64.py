@@ -8,7 +8,7 @@ from database import SessionLocal
 # Configuración
 UPLOAD_DIR = "static/images/uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
-BASE_URL = "http://localhost:8001/static/images/uploads/"
+BASE_URL = "https://nutri-backend.fly.dev/static/images/uploads/"
 
 def is_base64_image(data):
     return isinstance(data, str) and data.startswith("data:image/")

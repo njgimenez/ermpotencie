@@ -1,0 +1,38 @@
+# Node/Frontend
+node_modules/
+dist/
+dist-ssr/
+*.log
+*.local
+.vercel/
+
+# Python/Backend
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+.DS_Store
+
+# Editor/IDE
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Otros
+logs/
+*.backup
+*.json
+
+# Ignorar archivos de configuración y datos temporales
+alembic/
+*.sqlite3
+
+# Ignorar archivos de sistema
+Thumbs.db 

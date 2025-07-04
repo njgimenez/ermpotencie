@@ -1,22 +1,21 @@
 #!/bin/bash
 
 # Script de inicio para la aplicación
+
 echo "🚀 Iniciando NutriInfo Backend..."
 
-# Arreglar esquema de la base de datos primero
-echo "🔧 Arreglando esquema de la base de datos..."
-python fix_schema_only.py
-
-# Ejecutar inicialización de la base de datos
-echo "📊 Inicializando base de datos..."
-python init_db.py
-
-# Verificar si la inicialización fue exitosa
-if [ $? -eq 0 ]; then
-    echo "✅ Base de datos inicializada correctamente"
+# Solo inicializar la base si la variable está presente
+if [ "$FORCE_INIT_DB" = "1" ]; then
+    echo "📊 Inicializando base de datos..."
+    python init_db.py
+    if [ $? -eq 0 ]; then
+        echo "✅ Base de datos inicializada correctamente"
+    else
+        echo "⚠️  La base de datos ya existe o hubo un error de conexión (esto es normal en redeploys)"
+        echo "🔄 Continuando con el arranque de la aplicación..."
+    fi
 else
-    echo "⚠️  La base de datos ya existe o hubo un error de conexión (esto es normal en redeploys)"
-    echo "🔄 Continuando con el arranque de la aplicación..."
+    echo "⏩ Saltando inicialización de la base de datos (modo producción seguro)"
 fi
 
 # Iniciar la aplicación
