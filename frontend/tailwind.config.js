@@ -12,6 +12,8 @@ export default {
         'coral-button': '#FF6B6B',
         'logo-border': 'rgb(225, 197, 174)',
         'footer-dark': 'rgb(62, 45, 32)',
+        brand: '#B38B4B',
+        'brand-dark': '#9E693E',
       },
     },
   },

@@ -42,6 +42,26 @@ def create_alimento(alimento: schemas.AlimentoCreate, db: Session = Depends(get_
     db.refresh(db_alimento)
     return db_alimento
 
+@router.put("/{alimento_id}", response_model=schemas.Alimento)
+def update_alimento(alimento_id: int, alimento: schemas.AlimentoCreate, db: Session = Depends(get_db)):
+    db_alimento = db.query(models.Alimento).filter(models.Alimento.id == alimento_id).first()
+    if db_alimento is None:
+        raise HTTPException(status_code=404, detail="Alimento no encontrado")
+    for key, value in alimento.dict().items():
+        setattr(db_alimento, key, value)
+    db.commit()
+    db.refresh(db_alimento)
+    return db_alimento
+
+@router.delete("/{alimento_id}", status_code=204)
+def delete_alimento(alimento_id: int, db: Session = Depends(get_db)):
+    alimento = db.query(models.Alimento).filter(models.Alimento.id == alimento_id).first()
+    if alimento is None:
+        raise HTTPException(status_code=404, detail="Alimento no encontrado")
+    db.delete(alimento)
+    db.commit()
+    return None
+
 @router.get("/categoria/{categoria_id}", response_model=List[schemas.Alimento])
 def get_alimentos_by_categoria(categoria_id: int, db: Session = Depends(get_db)):
     alimentos = db.query(models.Alimento).options(joinedload(models.Alimento.categoria)).filter(models.Alimento.categoria_id == categoria_id).all()

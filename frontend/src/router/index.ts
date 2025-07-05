@@ -39,6 +39,12 @@ const router = createRouter({
           meta: { requiresAuth: true }
         },
         {
+          path: 'alimentos/editar/:id',
+          name: 'edit-alimento',
+          component: () => import('../views/EditAlimento.vue'),
+          meta: { requiresAuth: true, requiresAdmin: true }
+        },
+        {
           path: 'blog',
           name: 'blog',
           component: () => import('../views/Blog.vue'),

@@ -17,7 +17,7 @@
 
       <!-- Contenido del modal (imagen) -->
       <div class="p-4 flex justify-center items-center h-full max-h-[calc(90vh-100px)]">
-        <img :src="imageSrc" alt="Imagen ampliada" class="max-w-full max-h-full object-contain" />
+        <img :src="imageSrc" alt="Imagen ampliada" class="w-auto h-auto max-w-[80vw] max-h-[70vh] object-contain block mx-auto" />
       </div>
     </div>
   </div>

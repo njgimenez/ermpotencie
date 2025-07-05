@@ -13,6 +13,8 @@
     "pinia": "^2.3.1",
     "quill": "^2.0.3",
     "vue": "^3.5.16",
+    "vue-advanced-cropper": "^2.8.9",
+    "vue-cropper": "^0.6.5",
     "vue-router": "^4.5.1"
   },
   "devDependencies": {

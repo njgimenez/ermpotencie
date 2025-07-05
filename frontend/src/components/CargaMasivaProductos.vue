@@ -29,13 +29,23 @@
                     </button>
                   </div>
                 </div>
-                <div v-if="nuevoProducto.imagen" class="flex-shrink-0">
+                <div v-if="nuevoProducto.imagen" class="flex-shrink-0 relative">
                   <img 
-                    :src="nuevoProducto.imagen"
+                    :src="getImagenUrl(nuevoProducto.imagen)"
                     alt="Previsualización"
                     class="h-24 w-24 object-contain rounded-lg border border-gray-200 cursor-pointer"
                     @click="openImageModal(nuevoProducto.imagen)"
                   />
+                  <button 
+                    type="button" 
+                    @click="openCropModal"
+                    class="absolute -bottom-2 -right-2 w-8 h-8 bg-green-600 text-white rounded-full hover:bg-green-700 transition-colors flex items-center justify-center shadow-lg"
+                    title="Recortar imagen"
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 3v12a3 3 0 003 3h12M18 21V9a3 3 0 00-3-3H3" />
+                    </svg>
+                  </button>
                 </div>
               </div>
             </div>
@@ -78,16 +88,42 @@
               </div>
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Categoría</label>
+                <div>
                 <select 
                   v-model="nuevoProducto.categoria_id" 
                   required 
                   class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    @change="handleCategoriaChange"
                 >
                   <option value="">Seleccione una categoría</option>
                   <option v-for="categoria in categorias" :key="categoria.id" :value="categoria.id">
                     {{ categoria.nombre }}
                   </option>
+                    <option value="__new__">+ Crear nueva categoría...</option>
                 </select>
+                  <div v-if="String(nuevoProducto.categoria_id) === '__new__'" class="mt-2">
+                    <div class="relative">
+                      <input 
+                        v-model="nuevaCategoria" 
+                        type="text" 
+                        placeholder="Nombre de la nueva categoría" 
+                        class="w-full px-4 py-2 pr-12 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                        @blur="resetNuevaCategoria"
+                        ref="inputNuevaCategoria"
+                      />
+                      <button 
+                        type="button" 
+                        @click="crearCategoria" 
+                        class="absolute right-2 top-1/2 transform -translate-y-1/2 w-8 h-8 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors flex items-center justify-center"
+                        title="Crear categoría"
+                      >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -184,7 +220,7 @@
                 <tr v-for="(producto, index) in productos" :key="index" class="hover:bg-gray-50">
                   <td class="px-6 py-4 whitespace-nowrap">
                     <img 
-                      :src="producto.imagen || 'https://via.placeholder.com/50'" 
+                      :src="getImagenUrl(producto.imagen || 'https://via.placeholder.com/50')" 
                       :alt="producto.nombre"
                       class="h-12 w-12 object-contain rounded-lg"
                     />
@@ -227,6 +263,15 @@
       @image-selected="handleImageSelected"
     />
 
+    <!-- Image Crop Modal -->
+    <ImageCropModal 
+      :key="cropModalKey"
+      :isOpen="isCropModalOpen"
+      :initialImage="cropperImage"
+      @update:isOpen="isCropModalOpen = $event"
+      @imageCropped="handleImageCropped"
+    />
+
     <!-- Modal para ampliar la imagen del producto -->
     <ImageModal 
       :is-open="isProductImageModalOpen" 
@@ -240,6 +285,7 @@
 import { ref, onMounted } from 'vue';
 import ImageUploadModal from './ImageUploadModal.vue';
 import ImageModal from './ImageModal.vue'; // Importar el componente ImageModal
+import ImageCropModal from './ImageCropModal.vue'; // Importar el componente ImageCropModal
 import { apiEndpoints } from '../config/api';
 
 interface Producto {
@@ -268,6 +314,29 @@ const isImageModalOpen = ref(false); // Para el modal de selección de imagen
 const isProductImageModalOpen = ref(false);
 const currentProductImageSrc = ref('');
 
+// Nuevo estado para el modal de recorte de imagen
+const isCropModalOpen = ref(false);
+const croppedImageSrc = ref('');
+const cropModalKey = ref(0);
+const cropperImage = ref('');
+
+async function urlToBase64(url: string): Promise<string> {
+  const response = await fetch(url);
+  const blob = await response.blob();
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result as string);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+function getImagenUrl(path: string) {
+  if (!path) return '';
+  if (path.startsWith('http')) return path;
+  return `http://localhost:8001${path}`;
+}
+
 const nuevoProducto = ref<Producto>({
   nombre: '',
   marca: '',
@@ -280,6 +349,9 @@ const nuevoProducto = ref<Producto>({
   imagen: '',
   categoria_id: 0
 });
+
+const nuevaCategoria = ref('');
+const inputNuevaCategoria = ref<HTMLInputElement | null>(null);
 
 const agregarProducto = () => {
   productos.value.push({ ...nuevoProducto.value });
@@ -295,6 +367,10 @@ const agregarProducto = () => {
     imagen: '',
     categoria_id: 0
   };
+  nuevaCategoria.value = '';
+  if (inputNuevaCategoria.value) {
+    inputNuevaCategoria.value.blur();
+  }
 };
 
 const eliminarProducto = (index: number) => {
@@ -344,6 +420,80 @@ const handleImageSelected = async (payload: { type: string; data: File | string 
   }
 };
 
+const handleImageCropped = async (payload: { type: string; data: File | string }) => {
+  if (payload.type === 'file') {
+    const formData = new FormData();
+    formData.append('file', payload.data as File);
+
+    try {
+      const response = await fetch(apiEndpoints.upload.image(), {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (response.ok) {
+        const result = await response.json();
+        let url = result.url;
+        if (url.startsWith('http') && url.includes('nutri-backend.fly.dev')) {
+          const idx = url.indexOf('/static/');
+          if (idx !== -1) {
+            url = url.substring(idx);
+          }
+        }
+        nuevoProducto.value.imagen = url;
+      } else {
+        alert('Error al subir la imagen recortada.');
+        console.error('Error uploading cropped image:', await response.text());
+      }
+    } catch (error) {
+      console.error('Error al conectar con el servidor de subida de imágenes:', error);
+      alert('Error al subir la imagen recortada.');
+    }
+  }
+};
+
+const handleCategoriaChange = () => {
+  if (String(nuevoProducto.value.categoria_id) === '__new__') {
+    // Mover el foco al input de nueva categoría después de que Vue actualice el DOM
+    setTimeout(() => {
+      inputNuevaCategoria.value?.focus()
+    }, 0)
+  }
+};
+
+const resetNuevaCategoria = () => {
+  if (String(nuevoProducto.value.categoria_id) === '__new__') {
+    nuevoProducto.value.categoria_id = 0;
+  }
+  nuevaCategoria.value = '';
+};
+
+const crearCategoria = async () => {
+  if (!nuevaCategoria.value.trim()) return;
+  try {
+    const response = await fetch(apiEndpoints.categorias.list(), {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ nombre: nuevaCategoria.value.trim() }),
+    });
+
+    if (response.ok) {
+      const result = await response.json();
+      categorias.value.push(result);
+      nuevoProducto.value.categoria_id = result.id;
+      nuevaCategoria.value = '';
+    } else {
+      alert('Error al crear la nueva categoría.');
+      console.error('Error creating new category:', await response.text());
+    }
+  } catch (error) {
+    console.error('Error al conectar con el servidor para crear categoría:', error);
+    alert('Error al crear la nueva categoría.');
+  }
+};
+
 const enviarProductos = async () => {
   if (productos.value.length === 0) {
     alert('No hay productos para guardar');
@@ -369,6 +519,16 @@ const enviarProductos = async () => {
     console.error('Error:', error);
     alert('Error al guardar los productos');
   }
+};
+
+const openCropModal = async () => {
+  if (nuevoProducto.value.imagen && !nuevoProducto.value.imagen.startsWith('data:')) {
+    cropperImage.value = await urlToBase64(nuevoProducto.value.imagen);
+  } else {
+    cropperImage.value = nuevoProducto.value.imagen;
+  }
+  cropModalKey.value++;
+  isCropModalOpen.value = true;
 };
 
 onMounted(async () => {

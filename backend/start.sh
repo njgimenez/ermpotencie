@@ -6,13 +6,13 @@ echo "🚀 Iniciando NutriInfo Backend..."
 
 # Solo inicializar la base si la variable está presente
 if [ "$FORCE_INIT_DB" = "1" ]; then
-    echo "📊 Inicializando base de datos..."
-    python init_db.py
-    if [ $? -eq 0 ]; then
-        echo "✅ Base de datos inicializada correctamente"
-    else
-        echo "⚠️  La base de datos ya existe o hubo un error de conexión (esto es normal en redeploys)"
-        echo "🔄 Continuando con el arranque de la aplicación..."
+echo "📊 Inicializando base de datos..."
+python init_db.py
+if [ $? -eq 0 ]; then
+    echo "✅ Base de datos inicializada correctamente"
+else
+    echo "⚠️  La base de datos ya existe o hubo un error de conexión (esto es normal en redeploys)"
+    echo "🔄 Continuando con el arranque de la aplicación..."
     fi
 else
     echo "⏩ Saltando inicialización de la base de datos (modo producción seguro)"

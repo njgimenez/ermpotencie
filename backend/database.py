@@ -1,4 +1,11 @@
 import os
+from dotenv import load_dotenv
+from pathlib import Path
+
+# Cargar el .env siempre
+env_path = Path(__file__).parent / ".env"
+load_dotenv(env_path)
+
 from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker

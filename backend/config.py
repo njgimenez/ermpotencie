@@ -2,12 +2,8 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-# Determinar el entorno actual
-ENV = os.getenv("ENV", "development")
-
-# Cargar el archivo .env correspondiente
-env_file = f".env.{ENV}"
-env_path = Path(__file__).parent / env_file
+# Cargar siempre el archivo .env por defecto
+env_path = Path(__file__).parent / ".env"
 load_dotenv(env_path)
 
 # Configuración de la base de datos
