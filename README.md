@@ -1,244 +1,243 @@
-# NutriInfo (Avena)
+# 🌾 Avena - Plataforma Integral de Nutrición
 
-Plataforma integral de nutrición y bienestar, con frontend en Vue 3 + TypeScript y backend en FastAPI + PostgreSQL.
+Una aplicación web moderna para la gestión de información nutricional, con sistema de usuarios, blog y guía de alimentos.
 
-**🌐 URLs de Producción:**
-- **Frontend**: https://avena-njgimenez-7041-nelson-gimenezs-projects.vercel.app
-- **Backend API**: https://nutri-backend.fly.dev
-- **Documentación API**: https://nutri-backend.fly.dev/docs
+## 🚀 Características Principales
 
----
+### 📊 Gestión de Alimentos (Vademécum)
+- **Catálogo completo** de alimentos con información nutricional detallada
+- **Búsqueda avanzada** por nombre y filtrado por categorías
+- **Infinite scroll** para navegación fluida
+- **Edición y eliminación** de alimentos (solo administradores)
+- **Subida de imágenes** con recorte integrado
+- **Previsualización** de imágenes en modal
+- **Animaciones escalonadas** para mejor UX
+- **Diseño responsive** con tarjetas elegantes
 
-## Características principales
+### 👥 Sistema de Usuarios
+- **Autenticación segura** con JWT
+- **Roles de usuario**: Admin, Paciente, Staff
+- **Cambio de contraseña** obligatorio en primer login
+- **Gestión de usuarios** (solo administradores)
+- **Sesiones persistentes**
 
-### Frontend (Vue 3 + Vite + Pinia)
-- **Autenticación de usuarios** (login/logout, rutas protegidas)
-- **Blog**: creación, edición, borrado y visualización de posts, categorías y etiquetas
-- **Carga masiva y edición de alimentos** (vademécum)
-- **Visualización de alimentos por categoría**
-- **Carga y visualización de imágenes** (subida a backend, URLs públicas)
-- **Barra lateral con últimas entradas en el blog**
-- **Diseño responsivo con Tailwind CSS**
+### 📝 Blog Nutricional
+- **Sistema completo de blog** con categorías y etiquetas
+- **Editor rico** para contenido nutricional
+- **Estados de publicación**: Borrador, Publicado, Programado
+- **Gestión de categorías y etiquetas**
+- **Búsqueda y filtrado** de artículos
+- **Compartir en redes sociales**
 
-### Backend (FastAPI)
-- **API RESTful** para alimentos, blog, usuarios y autenticación
-- **Base de datos PostgreSQL** (Supabase en producción)
-- **Autenticación JWT** con tokens de acceso
-- **Subida de imágenes** con almacenamiento en servidor
-- **Migración automática de datos** al iniciar
-- **CORS configurado** para frontend
-- **Documentación automática** con Swagger UI
+### 🛠️ Panel de Administración
+- **Carga masiva** de productos
+- **Gestión de categorías** de alimentos
+- **Administración de usuarios**
+- **Gestión de contenido** del blog
 
----
-
-## Tecnologías utilizadas
-
-### Frontend
-- **Vue 3** con Composition API
-- **TypeScript** para tipado estático
-- **Vite** como bundler y dev server
-- **Pinia** para gestión de estado
-- **Vue Router** para navegación
-- **Tailwind CSS** para estilos
-- **Quill** para editor de texto rico
-- **Axios** para peticiones HTTP
+## 🛠️ Tecnologías Utilizadas
 
 ### Backend
-- **FastAPI** framework web
-- **SQLAlchemy** ORM
-- **PostgreSQL** base de datos
-- **Alembic** para migraciones
-- **Pydantic** para validación de datos
-- **JWT** para autenticación
-- **Python-multipart** para subida de archivos
-- **Uvicorn** servidor ASGI
+- **FastAPI** - Framework web moderno y rápido
+- **SQLAlchemy** - ORM para base de datos
+- **PostgreSQL** - Base de datos principal
+- **Pydantic** - Validación de datos
+- **JWT** - Autenticación segura
+- **Pillow** - Procesamiento de imágenes
 
-### Infraestructura
-- **Vercel** - Despliegue del frontend
-- **Fly.io** - Despliegue del backend
-- **Supabase** - Base de datos PostgreSQL en la nube
+### Frontend
+- **Vue.js 3** - Framework progresivo
+- **TypeScript** - Tipado estático
+- **Tailwind CSS** - Framework de estilos
+- **Vue Router** - Enrutamiento
+- **Pinia** - Gestión de estado
+- **Axios** - Cliente HTTP
+- **Vue Advanced Cropper** - Recorte de imágenes
 
----
+### DevOps
+- **Docker** - Containerización
+- **Git** - Control de versiones
+- **GitHub** - Repositorio remoto
 
-## Instalación y desarrollo local
+## 📦 Instalación
 
 ### Prerrequisitos
-- Node.js 18+ y npm
-- Python 3.12+
-- PostgreSQL (local o Supabase)
+- Python 3.8+
+- Node.js 16+
+- PostgreSQL 12+
+- Docker (opcional)
 
 ### Backend
-
-1. **Clonar el repositorio:**
 ```bash
-git clone <repository-url>
-cd nutri/backend
-```
-
-2. **Crear entorno virtual:**
-```bash
+cd backend
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# o
-venv\Scripts\activate  # Windows
-```
-
-3. **Instalar dependencias:**
-```bash
+source venv/bin/activate  # En Windows: venv\Scripts\activate
 pip install -r requirements.txt
-```
 
-4. **Configurar variables de entorno:**
-```bash
-# Crear archivo .env.development
-DATABASE_URL="postgresql://usuario:password@localhost:5432/nutrinfo"
-ENV="development"
-DEBUG="true"
-ALLOWED_ORIGINS="http://localhost:5173"
-```
+# Configurar variables de entorno
+cp .env.example .env
+# Editar .env con tus configuraciones
 
-5. **Ejecutar migraciones:**
-```bash
-alembic upgrade head
-```
+# Inicializar base de datos
+python init_db_complete.py
 
-6. **Iniciar servidor:**
-```bash
-uvicorn main:app --reload --port 8001
+# Ejecutar servidor
+uvicorn main:app --reload
 ```
 
 ### Frontend
-
-1. **Instalar dependencias:**
 ```bash
 cd frontend
 npm install
-```
 
-2. **Configurar variables de entorno:**
-```bash
-# Crear archivo env.local
-VITE_API_URL=http://localhost:8001
-```
+# Configurar variables de entorno
+cp .env.example .env
+# Editar .env con la URL del backend
 
-3. **Iniciar servidor de desarrollo:**
-```bash
+# Ejecutar en desarrollo
 npm run dev
+
+# Construir para producción
+npm run build
 ```
 
----
+## 🗄️ Estructura de la Base de Datos
 
-## Estructura del proyecto
+### Tablas Principales
+- **users** - Usuarios del sistema
+- **alimentos** - Catálogo de alimentos
+- **categorias** - Categorías de alimentos
+- **blog_posts** - Artículos del blog
+- **blog_categories** - Categorías del blog
+- **tags** - Etiquetas del blog
 
-```
-nutri/
-├── backend/                 # API FastAPI
-│   ├── routers/            # Endpoints de la API
-│   ├── static/             # Archivos estáticos (imágenes)
-│   ├── alembic/            # Migraciones de base de datos
-│   ├── main.py             # Punto de entrada
-│   ├── models.py           # Modelos SQLAlchemy
-│   ├── schemas.py          # Esquemas Pydantic
-│   ├── database.py         # Configuración de BD
-│   ├── config.py           # Configuración general
-│   ├── requirements.txt    # Dependencias Python
-│   ├── Dockerfile          # Configuración Docker
-│   └── fly.toml           # Configuración Fly.io
-├── frontend/               # Aplicación Vue 3
-│   ├── src/
-│   │   ├── components/     # Componentes Vue
-│   │   ├── views/          # Páginas/Vistas
-│   │   ├── router/         # Configuración de rutas
-│   │   ├── stores/         # Stores Pinia
-│   │   ├── assets/         # Recursos estáticos
-│   │   └── main.ts         # Punto de entrada
-│   ├── public/             # Archivos públicos
-│   ├── package.json        # Dependencias Node.js
-│   └── vite.config.ts      # Configuración Vite
-└── README.md
-```
+## 🔧 Configuración
 
----
-
-## Variables de entorno
-
-### Backend (.env.development)
+### Variables de Entorno Backend (.env)
 ```env
-DATABASE_URL=postgresql://usuario:password@localhost:5432/nutrinfo
-ENV=development
-DEBUG=true
-ALLOWED_ORIGINS=http://localhost:5173
-HOST=0.0.0.0
-PORT=8001
+DATABASE_URL=postgresql://user:password@localhost/avena_db
+SECRET_KEY=your-secret-key
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=30
 ```
 
-### Frontend (env.local)
+### Variables de Entorno Frontend (.env)
 ```env
-VITE_API_URL=http://localhost:8001
+VITE_API_URL=http://localhost:8000
 ```
 
----
+## 🚀 Funcionalidades Destacadas
 
-## Despliegue
+### 🎨 Interfaz Moderna
+- **Diseño responsive** que se adapta a todos los dispositivos
+- **Animaciones suaves** y transiciones elegantes
+- **Modo claro** con efectos visuales modernos
+- **Glassmorphism** en elementos específicos
+- **Sombras 3D** y bordes elegantes
 
-### Backend en Fly.io
-1. Instalar Fly CLI: `curl -L https://fly.io/install.sh | sh`
-2. Login: `flyctl auth login`
-3. Configurar variables de entorno: `flyctl secrets set DATABASE_URL="..." ENV="production"`
-4. Desplegar: `flyctl deploy`
+### 📱 Experiencia de Usuario
+- **Infinite scroll** para navegación fluida
+- **Búsqueda en tiempo real** con filtros
+- **Previsualización** de imágenes
+- **Confirmaciones** para acciones destructivas
+- **Feedback visual** para todas las acciones
 
-### Frontend en Vercel
-1. Instalar Vercel CLI: `npm i -g vercel`
-2. Login: `vercel login`
-3. Configurar variables de entorno en dashboard de Vercel
-4. Desplegar: `vercel --prod`
+### 🔒 Seguridad
+- **Autenticación JWT** segura
+- **Autorización por roles** granular
+- **Validación de datos** en frontend y backend
+- **Protección CSRF** implícita
+- **Sanitización** de entradas
 
----
-
-## API Endpoints principales
+## 📊 API Endpoints
 
 ### Autenticación
 - `POST /auth/login` - Iniciar sesión
-- `POST /auth/register` - Registrar usuario
-- `GET /auth/me` - Obtener usuario actual
-
-### Blog
-- `GET /blog/` - Listar posts
-- `POST /blog/` - Crear post
-- `GET /blog/{id}` - Obtener post
-- `PUT /blog/{id}` - Actualizar post
-- `DELETE /blog/{id}` - Eliminar post
+- `POST /auth/change-password` - Cambiar contraseña
 
 ### Alimentos
 - `GET /alimentos/` - Listar alimentos
 - `POST /alimentos/` - Crear alimento
 - `PUT /alimentos/{id}` - Actualizar alimento
 - `DELETE /alimentos/{id}` - Eliminar alimento
+- `POST /alimentos/bulk` - Carga masiva
 
-### Imágenes
-- `POST /upload-image/` - Subir imagen
-- `GET /static/images/{filename}` - Obtener imagen
+### Blog
+- `GET /blog/posts/` - Listar artículos
+- `POST /blog/posts/` - Crear artículo
+- `PUT /blog/posts/{id}` - Actualizar artículo
+- `DELETE /blog/posts/{id}` - Eliminar artículo
 
----
+### Usuarios
+- `GET /users/` - Listar usuarios
+- `POST /users/` - Crear usuario
+- `PUT /users/{id}` - Actualizar usuario
+- `DELETE /users/{id}` - Eliminar usuario
 
-## Contribución
+## 🧪 Testing
+
+```bash
+# Backend tests
+cd backend
+pytest
+
+# Frontend tests
+cd frontend
+npm run test
+```
+
+## 📈 Despliegue
+
+### Docker
+```bash
+# Construir imágenes
+docker-compose build
+
+# Ejecutar servicios
+docker-compose up -d
+```
+
+### Producción
+```bash
+# Backend
+gunicorn main:app -w 4 -k uvicorn.workers.UvicornWorker
+
+# Frontend
+npm run build
+# Servir archivos estáticos con nginx
+```
+
+## 🤝 Contribución
 
 1. Fork el proyecto
-2. Crear rama feature: `git checkout -b feature/nueva-funcionalidad`
-3. Commit cambios: `git commit -m 'feat: agregar nueva funcionalidad'`
-4. Push a la rama: `git push origin feature/nueva-funcionalidad`
-5. Abrir Pull Request
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
 
----
-
-## Licencia
+## 📝 Licencia
 
 Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
 
+## 👨‍💻 Autores
+
+- **Desarrollador Principal** - [Tu Nombre]
+- **Contribuidores** - Lista de contribuidores
+
+## 🙏 Agradecimientos
+
+- FastAPI por el excelente framework
+- Vue.js por la experiencia de desarrollo
+- Tailwind CSS por los estilos increíbles
+- La comunidad open source por las librerías utilizadas
+
+## 📞 Soporte
+
+Para soporte técnico o preguntas:
+- 📧 Email: soporte@avena.com
+- 📱 WhatsApp: +1234567890
+- 🌐 Website: https://avena.com
+
 ---
 
-## Soporte
-
-Para soporte técnico o preguntas, contactar a través de:
-- Email: njgimenez@gmail.com
-- GitHub Issues: [Crear issue](https://github.com/njgimenez/avena/issues)
+**Avena** - Nutrición inteligente para una vida saludable 🌾
