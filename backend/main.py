@@ -14,7 +14,7 @@ from routers import blog, auth, users, alimentos, categorias, tags, blog_categor
 from import_data import import_data # Importar la función de importación
 from config import ALLOWED_ORIGINS, DEBUG, HOST, PORT
 from init_db import init_db  # Solo importar la función de inicialización
-from init_db_simple import init_db_simple  # Importar la función de inicialización simple
+# from init_db_simple import init_db_simple  # Importar la función de inicialización simple
 
 # Crear todas las tablas definidas en models.py con manejo de errores
 try:
@@ -246,7 +246,8 @@ async def initialize_database_complete():
     """
     try:
         # Ejecutar la inicialización simple
-        success = init_db_simple()
+        # success = init_db_simple()
+        success = False # Deshabilitado temporalmente
         
         if success:
             return {
@@ -256,7 +257,7 @@ async def initialize_database_complete():
         else:
             return {
                 "success": False,
-                "message": "Error al inicializar la base de datos completa."
+                "message": "Error al inicializar la base de datos completa (init_db_simple no encontrado)."
             }
     except Exception as e:
         return {
