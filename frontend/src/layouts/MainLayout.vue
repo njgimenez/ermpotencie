@@ -45,7 +45,7 @@ watch(showChangePassword, (newValue) => {
 
 const navigation = ref([
   { name: 'Inicio', href: '/home' },
-  { name: 'Guía de Alimentos', href: '/vademecum' },
+  { name: 'Guía de Alimentos', href: '/guia-alimentos' },
   { name: 'Blog', href: '/blog' }
 ])
 

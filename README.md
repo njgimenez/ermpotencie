@@ -4,7 +4,7 @@ Una aplicación web moderna para la gestión de información nutricional, con si
 
 ## 🚀 Características Principales
 
-### 📊 Gestión de Alimentos (Vademécum)
+### 📊 Gestión de Alimentos (Guía de Alimentos)
 - **Catálogo completo** de alimentos con información nutricional detallada
 - **Búsqueda avanzada** por nombre y filtrado por categorías
 - **Infinite scroll** para navegación fluida

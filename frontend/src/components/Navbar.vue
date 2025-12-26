@@ -17,7 +17,7 @@
         <!-- Menú de navegación y botones de acción juntos -->
         <div class="hidden md:flex items-center space-x-8">
           <router-link to="/home" class="nav-link">Home</router-link>
-          <router-link to="/vademecum" class="nav-link">Guía de Alimentos</router-link>
+          <router-link to="/guia-alimentos" class="nav-link">Guía de Alimentos</router-link>
           <router-link to="/carga-productos" class="nav-link">Cargar Productos</router-link>
           <router-link to="/users" class="nav-link">Usuarios</router-link>
           <button @click="handleLogout" class="btn-secondary">Cerrar Sesión</button>

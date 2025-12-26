@@ -1,6 +1,6 @@
 <template>
   <div class="container mx-auto px-4 py-8">
-    <h1 class="text-3xl font-bold text-center mb-4">Vademecum</h1>
+    <h1 class="text-3xl font-bold text-center mb-4">Guía de Alimentos</h1>
     <h5 class="text-xl text-center mb-8">Información nutricional de alimentos</h5>
 
     <!-- Buscador -->

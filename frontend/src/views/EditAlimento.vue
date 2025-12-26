@@ -10,10 +10,10 @@
             <p class="text-lg opacity-90">Modifica la información del alimento seleccionado</p>
           </div>
           <router-link 
-            to="/vademecum" 
+            to="/guia-alimentos" 
             class="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-2 rounded-lg transition-colors"
           >
-            ← Volver al Vademécum
+            ← Volver a la Guía de Alimentos
           </router-link>
         </div>
       </div>
@@ -211,7 +211,7 @@
           <!-- Botones de acción -->
           <div class="flex justify-end space-x-4 pt-6 border-t">
             <router-link 
-              to="/vademecum" 
+              to="/guia-alimentos" 
               class="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
             >
               Cancelar
@@ -457,7 +457,7 @@ const guardarCambios = async () => {
     
     // Redirigir después de 2 segundos
     setTimeout(() => {
-      router.push('/vademecum')
+      router.push('/guia-alimentos')
     }, 2000)
     
   } catch (err: any) {

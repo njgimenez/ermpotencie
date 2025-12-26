@@ -27,9 +27,9 @@ const router = createRouter({
           meta: { requiresAuth: true }
         },
         {
-          path: 'vademecum',
-          name: 'vademecum',
-          component: () => import('../views/Vademecum.vue'),
+          path: 'guia-alimentos',
+          name: 'guia-alimentos',
+          component: () => import('../views/GuiaAlimentos.vue'),
           meta: { requiresAuth: true }
         },
         {

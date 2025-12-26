@@ -19,8 +19,8 @@
           </p>
           <div class="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
             <div class="rounded-md shadow">
-              <router-link to="/vademecum" class="btn-primary w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md md:py-4 md:text-lg md:px-10">
-                Ver guía de Alimentos
+              <router-link to="/guia-alimentos" class="btn-primary w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md md:py-4 md:text-lg md:px-10">
+                Ver Guía de Alimentos
               </router-link>
             </div>
             <div class="mt-3 sm:mt-0 sm:ml-3">
@@ -172,7 +172,7 @@ const latestArticles = ref<BlogPost[]>([])
 
 const features = [
   {
-    name: 'Vademécum Nutricional',
+    name: 'Guía de Alimentos',
     description: 'Base de datos completa de alimentos con información nutricional detallada.'
   },
   {
